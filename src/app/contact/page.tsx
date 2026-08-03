@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { hx, locations, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
@@ -36,12 +37,9 @@ export default function ContactPage() {
                     </div>
                   ))}
                 </div>
-                {/* Reference points this at /appointment, which is out of
-                    scope. On the contact page itself a self-link is useless,
-                    so the CTA dials the salon — the action the FAQ describes. */}
-                <a className="button-white w-button" href={site.phoneHref}>
+                <Link className="button-white w-button" href="/booking">
                   Book an appointment
-                </a>
+                </Link>
               </div>
               <div className="time-shape-item">
                 <img

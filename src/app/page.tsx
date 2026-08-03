@@ -373,7 +373,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <Link href="/contact" className="button-white w-button">
+                <Link href="/booking" className="button-white w-button">
                   Book an appointment
                 </Link>
               </div>
