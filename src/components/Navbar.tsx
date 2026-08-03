@@ -1,193 +1,289 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { siteConfig } from "@/data/siteConfig";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { hx, navLinks, site } from "@/data/site";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
-];
+/**
+ * The reference ships two navbar variants. Light (`.navbar`) sits on a dark
+ * hero; dark (`.navbar-dark`) is transparent with dark text, used on pages
+ * whose hero starts on white. Reference usage: about + contact are dark.
+ */
+const DARK_ROUTES = ["/about", "/contact"];
 
-export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+/** Top-level links the reference shows outside the dropdown. */
+const topLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+] as const;
+
+const tailLinks = [
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
+] as const;
+
+/** The navbar's own data-duration, i.e. the reference open/close timing. */
+const NAV_DURATION = 400;
+
+function useIsCurrent() {
   const pathname = usePathname();
+  return (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+/**
+ * The reference nav-menu, including the "Pages" dropdown. Rendered twice
+ * (desktop + mobile overlay), so dropdown state is per-instance.
+ */
+function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
+  const isCurrent = useIsCurrent();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  const linkClass = dark ? "nav-link-dark" : "nav-link";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    if (!open) return;
+    const onDocPointerDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDocPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("pointerdown", onDocPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isMobileMenuOpen]);
+  }, [open]);
+
+  const navLink = (link: { label: string; href: string }) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      className={`${linkClass} w-nav-link${isCurrent(link.href) ? " w--current" : ""}`}
+      aria-current={isCurrent(link.href) ? "page" : undefined}
+    >
+      {link.label}
+    </Link>
+  );
+
+  // The reference splits its dropdown across a 2-column grid.
+  const half = Math.ceil(navLinks.length / 2);
+  const dropdownColumns = [navLinks.slice(0, half), navLinks.slice(half)];
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? "glass shadow-lg shadow-black/5 py-3"
-            : "bg-transparent py-5"
-        }`}
+    <nav
+      className="nav-menu w-nav-menu"
+      role="navigation"
+      {...(menuOpen ? { "data-nav-menu-open": "" } : {})}
+    >
+      {topLinks.map(navLink)}
+
+      {/* Reference opens this on hover (data-hover="true") and on click.
+          Webflow's IX2 isn't loaded, so both are wired up here. */}
+      <div
+        ref={wrapRef}
+        className={`dropdown w-dropdown${open ? " w--open" : ""}`}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
       >
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <Link href="/" className="relative z-10 flex-shrink-0">
-              <Image
-                src="/essencea-logo.jpeg"
-                alt="Essencea Unisex Salon"
-                width={140}
-                height={56}
-                className="h-12 w-auto object-contain"
-                priority
-              />
-            </Link>
-
-            {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative text-sm font-medium tracking-wide transition-colors duration-300 hover:text-gold ${
-                    pathname === link.href
-                      ? "text-gold"
-                      : "text-salon-black"
-                  }`}
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  {link.label}
-                  {pathname === link.href && (
-                    <motion.span
-                      layoutId="activeNav"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold-gradient rounded-full"
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    />
-                  )}
-                </Link>
-              ))}
-            </nav>
-
-            {/* Phone CTA (Desktop) */}
-            <div className="hidden md:flex items-center gap-3">
-              <a
-                href={`tel:+${siteConfig.whatsapp}`}
-                className="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-gold/25 hover:scale-[1.02] active:scale-[0.98]"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                  <Phone className="w-4 h-4" />
-                </span>
-                {siteConfig.phoneFormatted}
-              </a>
-            </div>
-
-            {/* Mobile Hamburger */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden relative z-10 w-10 h-10 flex items-center justify-center rounded-full bg-gold/10 text-gold transition-colors hover:bg-gold/20"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
-            </button>
-          </div>
+        <div
+          className={`dropdown-toggle ${linkClass} w-dropdown-toggle${open ? " w--open" : ""}`}
+          role="button"
+          tabIndex={0}
+          aria-expanded={open}
+          aria-haspopup="true"
+          onClick={() => setOpen((v) => !v)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setOpen((v) => !v);
+            }
+          }}
+        >
+          <div className="dropdown-icon w-icon-dropdown-toggle" aria-hidden="true" />
+          <div>Pages</div>
         </div>
-      </header>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-salon-black/95 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex flex-col items-center justify-center h-full gap-6">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ delay: 0.1 + i * 0.06, duration: 0.4 }}
-                >
+        <nav className={`dropdown-list w-dropdown-list${open ? " w--open" : ""}`}>
+          <div className="grid-dropdown">
+            {dropdownColumns.map((column, i) => (
+              <div key={i}>
+                {column.map((link) => (
                   <Link
+                    key={link.href}
                     href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-3xl font-light tracking-wide transition-colors ${
-                      pathname === link.href
-                        ? "text-gold-gradient"
-                        : "text-white hover:text-gold-light"
+                    className={`dropdown-link w-dropdown-link${
+                      isCurrent(link.href) ? " w--current" : ""
                     }`}
-                    style={{ fontFamily: "var(--font-cormorant)" }}
+                    aria-current={isCurrent(link.href) ? "page" : undefined}
                   >
                     {link.label}
                   </Link>
-                </motion.div>
-              ))}
+                ))}
+              </div>
+            ))}
+          </div>
+        </nav>
+      </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.4 }}
-                className="mt-6"
-              >
-                <Link
-                  href="/booking"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="px-8 py-3 rounded-full bg-gold-gradient text-white text-lg font-medium tracking-wide"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  Book Appointment
-                </Link>
-              </motion.div>
+      {tailLinks.map(navLink)}
+    </nav>
+  );
+}
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="mt-4"
-              >
-                <a
-                  href={`tel:+${siteConfig.whatsapp}`}
-                  className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  <Phone className="w-4 h-4" />
-                  {siteConfig.phoneFormatted}
-                </a>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+/**
+ * Mobile panel host.
+ *
+ * The reference ships no `.w-nav-overlay` in its static markup — Webflow's JS
+ * injects it on open. That matters because the stylesheet gives it
+ * `overflow: hidden` with no height, and the menu inside it is
+ * `position: absolute; top: 0` — so the overlay collapses to 0px and clips the
+ * panel away entirely. Webflow's JS is what measures the menu and animates the
+ * overlay's height; IX2 isn't loaded, so that happens here instead.
+ *
+ * Kept mounted while closing so the collapse animates rather than snapping,
+ * and re-measured on resize/dropdown-toggle via ResizeObserver.
+ */
+function NavOverlay({
+  dark,
+  open,
+  onClosed,
+}: {
+  dark: boolean;
+  open: boolean;
+  onClosed: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const overlay = ref.current;
+    const menu = overlay?.firstElementChild;
+    if (!overlay || !menu) return;
+
+    if (!open) {
+      setHeight(0);
+      const timer = window.setTimeout(onClosed, NAV_DURATION);
+      return () => window.clearTimeout(timer);
+    }
+
+    // Track the menu's own height: the Pages dropdown expands it, and so does
+    // rotating the device.
+    const measure = () => setHeight(menu.getBoundingClientRect().height);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(menu);
+    return () => ro.disconnect();
+  }, [open, onClosed]);
+
+  return (
+    <div
+      ref={ref}
+      className="w-nav-overlay"
+      style={{
+        display: "block",
+        height,
+        transition: `height ${NAV_DURATION}ms ease`,
+      }}
+    >
+      <NavMenu dark={dark} menuOpen />
+    </div>
+  );
+}
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  /** Stays true through the close animation, so the panel can collapse. */
+  const [mounted, setMounted] = useState(false);
+
+  const dark = DARK_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+
+  const onClosed = useCallback(() => setMounted(false), []);
+
+  return (
+    <div
+      className={`${dark ? "navbar-dark" : "navbar"} w-nav`}
+      data-animation="default"
+      data-collapse="medium"
+      data-duration="400"
+      data-easing="ease"
+      data-easing2="ease"
+      role="banner"
+    >
+      <div className="container w-container">
+        <div className="w-layout-grid grid-nav">
+          <Link
+            href="/"
+            className={`brand w-nav-brand${pathname === "/" ? " w--current" : ""}`}
+            aria-label={`${site.fullName} home`}
+          >
+            {/* Two variants, mirroring the reference's hairlux.svg /
+                hairlux-dark.svg pair: dark ink on the light-background routes,
+                white on the transparent-over-dark-hero navbar. Built by
+                scripts/build-logo.mjs from public/essencea-mark.png. */}
+            <img
+              src={dark ? "/essencea-logo-dark.png" : "/essencea-logo-light.png"}
+              alt={`${site.fullName} logo`}
+              className="logo"
+              style={{ objectFit: "contain", objectPosition: "left center" }}
+            />
+          </Link>
+
+          {/* Desktop menu. Webflow hides this below 991px via
+              .w-nav[data-collapse="medium"] .w-nav-menu { display: none } */}
+          <NavMenu dark={dark} />
+
+          <div className="right-nav">
+            <a
+              className={`nav-link-button${dark ? " dark" : ""} w-inline-block`}
+              href={site.phoneHref}
+            >
+              <div className={`nav-button-icon-round${dark ? " primary" : ""}`}>
+                {/* The dark variant swaps in a differently-tinted phone icon. */}
+                <img
+                  src={hx(
+                    dark
+                      ? "6745a57a91ed848dbeb147d6_contact-icon-01.svg"
+                      : "6745a851eb3b4858f47686b9_phone-icon.svg"
+                  )}
+                  alt=""
+                  className="nav-button-icon"
+                />
+              </div>
+              <div>{site.phone}</div>
+            </a>
+            <button
+              type="button"
+              className={`menu-button w-nav-button${open ? " w--open" : ""}`}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <div className="w-icon-nav-menu" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile panel. Webflow renders the open menu inside .w-nav-overlay and
+          flags it with [data-nav-menu-open], which supplies the dropdown
+          positioning and `display: block !important`. See NavOverlay for why
+          the overlay also needs its height set. */}
+      {mounted && <NavOverlay dark={dark} open={open} onClosed={onClosed} />}
+    </div>
   );
 }

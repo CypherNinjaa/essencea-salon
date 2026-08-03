@@ -1,255 +1,117 @@
-@import "tailwindcss";
+/* Hairlux design system, shipped verbatim from the reference build.
+   Do not hand-edit hairlux.css — it is the pixel source of truth. */
+@import "./hairlux.css";
 
-/* ===== ESSENCEA BRAND TOKENS ===== */
+/* next/font emits a hashed family name, so the literal `Inter` in
+   hairlux.css :root would never resolve. Re-point the token at it. */
 :root {
-  --color-gold: #B8912F;
-  --color-gold-light: #E8C468;
-  --color-gold-dark: #9A7623;
-  --color-black: #141412;
-  --color-deep-green: #1F4A34;
-  --color-cream: #FAF6EE;
-  --color-ink: #2A2622;
-  --color-white: #FFFFFF;
-  --color-gray-100: #F5F0E8;
-  --color-gray-200: #E8E0D4;
-  --color-gray-300: #BDB5A8;
-  --color-gray-400: #8A8279;
-  --color-gray-500: #5C564E;
-
-  --background: var(--color-cream);
-  --foreground: var(--color-ink);
-
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-jost);
+  --font-family--body: var(--font-inter), Inter, sans-serif;
 }
 
-/* ===== TAILWIND THEME EXTENSION ===== */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-gold: #B8912F;
-  --color-gold-light: #E8C468;
-  --color-gold-dark: #9A7623;
-  --color-deep-green: #1F4A34;
-  --color-cream: #FAF6EE;
-  --color-ink: #2A2622;
-  --color-salon-black: #141412;
-  --color-gray-100: #F5F0E8;
-  --color-gray-200: #E8E0D4;
-  --color-gray-300: #BDB5A8;
-  --color-gray-400: #8A8279;
+/* Reveal primitives. Webflow's IX2 sets opacity:0 inline then animates it;
+   we drive the same end state from React (see components/Reveal.tsx).
 
-  --font-sans: var(--font-jost);
-  --font-display: var(--font-cormorant);
+   Every hidden state is scoped to `html.js`, set by a blocking inline script in
+   layout.tsx. Without JS — or if hydration ever fails — the class is absent and
+   the content simply renders visible instead of being stranded at opacity:0.
+   Scoping (not a @media/noscript override) is what keeps it flash-free: the
+   class lands before first paint. */
+html.js [data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html.js [data-reveal="up"] {
+  transform: translate3d(0, 40px, 0);
+}
+html.js [data-reveal="down"] {
+  transform: translate3d(0, -40px, 0);
+}
+html.js [data-reveal="left"] {
+  transform: translate3d(-40px, 0, 0);
+}
+html.js [data-reveal="right"] {
+  transform: translate3d(40px, 0, 0);
+}
+html.js [data-reveal="scale"] {
+  transform: scale3d(0.92, 0.92, 1);
+}
+/* Must out-specify the directional rules above, hence the same html.js prefix. */
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-/* ===== BASE STYLES ===== */
-html {
-  scroll-behavior: smooth;
+/* Service card hover — IX2 in the reference, CSS here.
+
+   The card is `background: white` with dark `h3`/`p`, and .service-image-wrap
+   is absolutely inset over the whole card. The reference ships
+   `style="opacity:0"` on that wrap, so at rest the card reads as white with
+   dark text; on hover IX2 fades the photo in and flips the text to white over
+   .service-overlay's dark gradient. Both states are the reference's own
+   tokens — no new colours. */
+.service-item-wrap .service-image-wrap {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+.service-item-wrap:hover .service-image-wrap,
+.service-item-wrap:focus-visible .service-image-wrap {
+  opacity: 1;
+}
+.service-item-wrap .service-title,
+.service-item-wrap .service-description {
+  transition: color 0.4s ease-in-out;
+}
+.service-item-wrap:hover .service-title,
+.service-item-wrap:hover .service-description,
+.service-item-wrap:focus-visible .service-title,
+.service-item-wrap:focus-visible .service-description {
+  color: var(--color--white);
 }
 
-body {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  overflow-x: hidden;
-}
-
-/* Selection */
-::selection {
-  background: var(--color-gold);
-  color: var(--color-white);
-}
-
-::-moz-selection {
-  background: var(--color-gold);
-  color: var(--color-white);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-cream);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-dark);
-}
-
-/* ===== TYPOGRAPHY ===== */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), Georgia, serif;
-  color: var(--color-black);
-  line-height: 1.15;
-}
-
-/* Eyebrow label style (mirrors "UNISEX SALON" styling) */
-.eyebrow {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-}
-
-/* ===== ANIMATIONS ===== */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .service-item-wrap .service-image-wrap,
+  .service-item-wrap .service-title,
+  .service-item-wrap .service-description {
+    transition: none;
   }
 }
 
-@keyframes fade-in-up {
+/* Marquee — Webflow drives these with IX2 transforms; CSS keyframes match. */
+.marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: hx-marquee 30s linear infinite;
+}
+.team-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hx-marquee 40s linear infinite;
+}
+@keyframes hx-marquee {
   from {
-    opacity: 0;
-    transform: translateY(30px);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
-
-@keyframes slide-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes grow-line {
-  from { width: 0; }
-  to { width: 60px; }
-}
-
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== UTILITY CLASSES ===== */
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-.animate-marquee:hover {
+.marquee-track:hover,
+.team-marquee-track:hover {
   animation-play-state: paused;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2s ease-out infinite;
-}
-
-/* Gold gradient for text */
-.text-gold-gradient {
-  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Gold gradient for backgrounds */
-.bg-gold-gradient {
-  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
-}
-
-/* Section spacing - consistent rhythm matching Hairlux */
-.section-spacing {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
-}
-
-@media (min-width: 768px) {
-  .section-spacing {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-}
-
-/* Leaf shape decorative SVG */
-.leaf-shape {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--color-gold);
-  border-radius: 0 50% 0 50%;
-  opacity: 0.3;
-}
-
-/* Glass morphism for navbar */
-.glass {
-  background: rgba(250, 246, 238, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.glass-dark {
-  background: rgba(20, 20, 18, 0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-/* Hide scrollbar for sliders */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Bottom nav safe area */
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Mobile bottom nav spacer */
-@media (max-width: 767px) {
-  .main-content {
-    padding-bottom: 5rem;
+  .marquee-track,
+  .team-marquee-track {
+    animation: none !important;
   }
 }

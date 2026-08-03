@@ -1,0 +1,204 @@
+/**
+ * Home page content. Kept out of JSX so the section markup stays readable and
+ * so copy with apostrophes never has to be HTML-escaped inline.
+ */
+
+/** Decorative shapes reused across nearly every section of the reference. */
+export const SHAPE_1 = "673dad3d71e0f65e1b93121b_shape-01.svg";
+export const SHAPE_3 = "673dad3bbc572c3a47ead7ca_shape-03.svg";
+
+export const heroMarquee = [
+  {
+    icon: "673d8a5ac557f00f71c12cd1_hero-right-icon.svg",
+    text: "Experience the art of beauty at Essencea salon",
+  },
+  {
+    icon: "673d9329e5722a30cb7f2a9b_hero-marquee-02.avif",
+    text: "Where care meets craft",
+  },
+  {
+    icon: "673da63a89d1ac2e97e75a45_hero-marquee-03.avif",
+    text: "Look good, feel better, every visit",
+  },
+];
+
+export const aboutSplitItems = [
+  {
+    icon: "673db3dce9258cb7c69bbe36_about-icon-01.svg",
+    text: "10+Years of experience in the industry",
+    modifier: "one",
+  },
+  {
+    icon: "673db3dced9a35d302a37800_about-icon-02.svg",
+    text: "Trained in current trends and proven techniques",
+  },
+  {
+    icon: "673db3dcf81be6f6a077cf4d_about-icon-03.svg",
+    text: "A calm, welcoming salon environment",
+  },
+];
+
+export const services = [
+  {
+    image: "674067243f7e1cf0cc6ead94_service-image-01.avif",
+    icon: "67405a551c22f56f346bdeed_service-icon-01.svg",
+    title: "Haircuts & styling",
+    description:
+      "We offer tailored haircuts and styling that suit your style.",
+  },
+  {
+    image: "67406e7c24aa37d807fed668_service-image-02.avif",
+    icon: "67405a540f3b44085900b8d9_service-icon-02.svg",
+    title: "Coloring & highlights",
+    description:
+      "Whether you want a subtle change, soft balayage, or a complete transformation.",
+  },
+  {
+    image: "67407185032b34ce3bbfedd9_service-image-03.avif",
+    icon: "67405a549f3f3af8602d9afc_service-icon-03.svg",
+    title: "Skin & spa care",
+    description:
+      "Restore your natural glow with our facials, massages and nourishing body treatments.",
+  },
+  {
+    image: "67528bbf233bbfdb12db304b_service-image-10.avif",
+    icon: "674466f1699586ad23453526_about-icon-05.svg",
+    title: "Bridal & occasion looks",
+    description:
+      "Look flawless on your big day with our bridal hair, makeup and draping.",
+  },
+];
+
+export const offers = [
+  {
+    title: "New client offer:",
+    text: "20% off your first cut and style",
+  },
+  {
+    title: "Essencea package:",
+    text: "Bundled rate for cut, colour and facial",
+  },
+  {
+    title: "Referral program:",
+    text: "Earn rewards when you refer a friend",
+  },
+];
+
+export const workSteps = [
+  {
+    icon: "67445c20605aef923fdb3e18_work-icon-01.svg",
+    title: "Book your appointment",
+    description:
+      "Choose the service and stylist you prefer with a quick call, or send us a message on WhatsApp.",
+  },
+  {
+    icon: "67445c204862a70f0e15cc68_work-icon-02.svg",
+    title: "Personalized consultation",
+    description: "We shape every service around your hair, skin and routine.",
+  },
+  {
+    icon: "67445c20e92e067227665011_work-icon-03.svg",
+    title: "Enjoy the Essencea experience",
+    description:
+      "Settle into our calm salon while our team does what they do best.",
+  },
+];
+
+export const aboutFeatures = [
+  {
+    icon: "674466f138fe638915d43796_about-icon-04.svg",
+    text: "Beautiful styling",
+  },
+  {
+    icon: "674466f1699586ad23453526_about-icon-05.svg",
+    text: "Premium products",
+  },
+];
+
+export const testimonials = [
+  {
+    image: "67456add79052422bac8f793_testimonial-image-01.avif",
+    text: "The team listened closely to what I wanted and the colour came out exactly right. Easily the most cared-for I have felt at a salon in Patna.",
+    service: "Precision Haircut & Colour",
+    name: "Ananya S.",
+  },
+  {
+    image: "67456addad8ca04b6d1dd406_testimonial-image-04.avif",
+    text: "The salon is calm and spotless, and my facial left my skin genuinely glowing for weeks.",
+    service: "Facial & Spa Therapy",
+    name: "Priya K.",
+  },
+  {
+    image: "67456ade4ac9ab59c6264b95_testimonial-image-03.avif",
+    text: "Finding a barber who gets the shape right is hard, and they have nailed it every single visit.",
+    service: "Men's Grooming",
+    name: "Rohit M.",
+  },
+  {
+    image: "67456add52e3879cd3ff8cab_testimonial-image-02.avif",
+    text: "They did my bridal hair and makeup and it held up beautifully through a very long day. I would recommend them to anyone.",
+    service: "Bridal Hair & Makeup",
+    name: "Sneha R.",
+  },
+];
+
+export const team = [
+  {
+    image: "674571d92268108f6ef066f9_team-image-01.avif",
+    name: "Nisha Verma",
+    position: "Colour Specialist",
+  },
+  {
+    image: "67457205376a661af527f5c8_team-image-02.avif",
+    name: "Arjun Singh",
+    position: "Men's Grooming Expert",
+  },
+  {
+    image: "6745722973dd01e744647889_team-image-03.avif",
+    name: "Meera Joshi",
+    position: "Bridal & Makeup Artist",
+  },
+  {
+    image: "6745727cae6feead9e89fd37_team-image-04.avif",
+    name: "Kavita Rao",
+    position: "Skin & Spa Therapist",
+  },
+];
+
+export const faqs = [
+  {
+    question: "What services does Essencea offer?",
+    answer:
+      "We cover hair, skin and beauty under one roof: cuts and styling, colour, facials and spa therapies, bridal hair and makeup, men's grooming, nails and waxing.",
+  },
+  {
+    question: "How do I book an appointment?",
+    answer:
+      "Give us a call or message us on WhatsApp and our team will help you pick the right service and a time that fits your schedule.",
+  },
+  {
+    question: "What products do you use?",
+    answer:
+      "We work with professional, salon-grade brands and keep gentle, cruelty-free options on hand, so you get lasting results without harsh ingredients.",
+  },
+  {
+    question: "How long will my appointment take?",
+    answer:
+      "That depends on the service you book. We plan each slot carefully so you are never rushed and never left waiting.",
+  },
+];
+
+export const galleryImages = [
+  {
+    file: "674559b3163d19f625dd4d0d_gallery-image-01.avif",
+    alt: "Stylist finishing a fresh blow-dry at Essencea",
+  },
+  {
+    file: "67455b15bd95853a72eee8ae_gallery-image-02.avif",
+    alt: "Guest relaxing during a salon treatment",
+  },
+  {
+    file: "67455b15163d19f625de7f74_gallery-image-03.avif",
+    alt: "Close-up of a finished colour and styling result",
+  },
+];

@@ -1,264 +1,320 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
+import { hx, locations, mapsUrl, site } from "@/data/site";
 
-import { useRef } from "react";
-import Image from "next/image";
-import { motion, useInView } from "framer-motion";
-import { Award, Heart, Users, Star, Scissors, Sparkles } from "lucide-react";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { Button } from "@/components/ui/Button";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { LeafDivider } from "@/components/ui/LeafDivider";
-import { team } from "@/data/team";
+export const metadata: Metadata = {
+  title: `About us | ${site.fullName}`,
+  description:
+    "Meet Essencea Unisex Salon in Patna — our story, our stylists, and the personalised hair, skin, spa and bridal care we have built our name on.",
+};
+
+const teamMembers = [
+  {
+    name: "Priya Sharma",
+    position: "Color Specialist",
+    image: "674571d92268108f6ef066f9_team-image-01.avif",
+  },
+  {
+    name: "Rahul Verma",
+    position: "Men’s Grooming Expert",
+    image: "67457205376a661af527f5c8_team-image-02.avif",
+  },
+  {
+    name: "Ananya Singh",
+    position: "Bridal & Makeup Artist",
+    image: "6745722973dd01e744647889_team-image-03.avif",
+  },
+  {
+    name: "Vikram Chauhan",
+    position: "Skin & Spa Therapist",
+    image: "6745727cae6feead9e89fd37_team-image-04.avif",
+  },
+];
+
 
 export default function AboutPage() {
-  const statsRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true });
-
-  const stats = [
-    { value: "5+", label: "Years Experience" },
-    { value: "10K+", label: "Happy Clients" },
-    { value: "30+", label: "Services" },
-    { value: "4.9", label: "Average Rating" },
-  ];
-
-  const values = [
-    {
-      icon: Heart,
-      title: "Client-First Approach",
-      description:
-        "Every decision we make starts with our clients' needs. Your comfort and satisfaction are our top priorities.",
-    },
-    {
-      icon: Award,
-      title: "Excellence in Every Detail",
-      description:
-        "From the products we use to the techniques we master, we never compromise on quality.",
-    },
-    {
-      icon: Sparkles,
-      title: "Continuous Innovation",
-      description:
-        "We stay ahead of trends, continuously training our team in the latest techniques and styles.",
-    },
-    {
-      icon: Users,
-      title: "Inclusive Environment",
-      description:
-        "Essencea is for everyone. Our unisex salon welcomes all with warmth and professionalism.",
-    },
-  ];
-
   return (
     <>
-      {/* Inner Hero */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-salon-black overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67443cd86e3ecdde753d61cb_offer-bg.avif"
-            alt=""
-            fill
-            className="object-cover"
-          />
-        </div>
-        <div className="relative z-10 max-w-[800px] mx-auto px-4 text-center">
-          <span className="eyebrow inline-block mb-3">Who We Are</span>
-          <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
-            About Essencea
-          </h1>
-        </div>
-      </section>
-
-      {/* Story Section */}
-      <section className="section-spacing bg-cream">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <AnimatedSection direction="left">
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] max-w-md mx-auto lg:mx-0">
-                <Image
-                  src="https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67446700ebeae69dceaf5ed4_about-image-01.avif"
-                  alt="Essencea Salon"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute top-4 left-4 leaf-shape rotate-45" />
-                <div className="absolute bottom-4 right-4 leaf-shape -rotate-12" />
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection delay={0.15} direction="right">
-              <SectionTitle
-                eyebrow="Our Story"
-                title="Where Beauty Meets Luxury"
-                description="Founded with a passion for making every person look and feel their absolute best, Essencea Unisex Salon has grown into Patna's trusted destination for premium hair, skin, and beauty services."
+      <Reveal as="section" className="about-hero-section" direction="fade">
+        <div className="w-layout-blockcontainer container w-container">
+          <div className="about-hero-wrap">
+            <h1 className="about-hero-title">About us</h1>
+            <div className="about-hero-image-wrap">
+              <img
+                src={hx("67480efa1e3d8a0d637188bc_about-hero-image.avif")}
+                alt={`Inside ${site.fullName}`}
+                className="about-hero-image"
               />
-              <p
-                className="mt-4 text-sm text-gray-400 leading-relaxed"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                Located in the heart of the city at Grand Apartment, Dak
-                Bungalow Road, our salon combines a luxurious atmosphere with
-                expert craftsmanship. Every visit is designed to be an
-                experience — from the moment you walk in to the moment you leave
-                feeling transformed.
-              </p>
-              <p
-                className="mt-4 text-sm text-gray-400 leading-relaxed"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                Our team of trained professionals uses premium products and
-                cutting-edge techniques to deliver results that exceed
-                expectations. Whether it&apos;s a quick trim, a complete bridal
-                makeover, or a relaxing spa session, Essencea has you covered.
-              </p>
-              <div className="mt-8">
-                <Button href="/services">Explore Our Services</Button>
+              <div className="about-hero-shape-wrap">
+                <img
+                  src={hx("67481183d1971a9d5399dbda_shape-05.svg")}
+                  alt=""
+                  className="about-hero-shape-one"
+                />
+                <img
+                  src={hx("67481183d1971a9d5399dbda_shape-05.svg")}
+                  alt=""
+                  className="about-hero-shape-two"
+                />
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      {/* Stats Bar */}
-      <div ref={statsRef} className="bg-salon-black py-12 md:py-16">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={statsInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="text-center"
-              >
-                <div
-                  className="text-3xl md:text-4xl font-bold text-gold-gradient mb-1"
-                  style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  {stat.value}
-                </div>
-                <div
-                  className="text-sm text-gray-400"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Values */}
-      <section className="section-spacing bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            eyebrow="Our Values"
-            title="What Drives Us"
-            align="center"
-          />
-          <LeafDivider className="my-8" />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-            {values.map((value, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="flex items-start gap-5 p-6 rounded-2xl bg-cream border border-gray-200/60 hover:border-gold/20 hover:shadow-lg transition-all duration-500 group">
-                  <span className="w-12 h-12 rounded-2xl bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-gradient transition-all duration-500">
-                    <value.icon className="w-5 h-5 text-gold group-hover:text-white transition-colors duration-500" />
-                  </span>
-                  <div>
-                    <h3
-                      className="text-lg font-semibold text-salon-black mb-2"
-                      style={{ fontFamily: "var(--font-cormorant)" }}
-                    >
-                      {value.title}
-                    </h3>
-                    <p
-                      className="text-sm text-gray-400 leading-relaxed"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      {value.description}
-                    </p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="section-spacing bg-cream">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle
-            eyebrow="Experts"
-            title="Meet Our Team"
-            align="center"
-          />
-          <LeafDivider className="my-8" />
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
-            {team.map((member, i) => (
-              <AnimatedSection key={member.id} delay={i * 0.1}>
-                <div className="group text-center">
-                  <div className="relative h-[280px] rounded-2xl overflow-hidden mb-4">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute top-3 left-3 leaf-shape rotate-45 !w-3 !h-3 !opacity-40" />
-                    <div className="absolute bottom-3 right-3 leaf-shape -rotate-12 !w-3 !h-3 !opacity-40" />
-                  </div>
-                  <h3
-                    className="text-lg font-semibold text-salon-black"
-                    style={{ fontFamily: "var(--font-cormorant)" }}
-                  >
-                    {member.name}
-                  </h3>
-                  <p
-                    className="text-sm text-gray-400"
-                    style={{ fontFamily: "var(--font-jost)" }}
-                  >
-                    {member.role}
-                  </p>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative py-20 overflow-hidden">
-        <Image
-          src="https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67484939dce8dc12e3e9dd7f_about-image-04.avif"
-          alt=""
-          fill
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-salon-black/80" />
-        <div className="relative z-10 max-w-[800px] mx-auto px-4 text-center">
-          <AnimatedSection>
-            <h2
-              className="text-3xl md:text-4xl font-bold text-white mb-5"
-              style={{ fontFamily: "var(--font-cormorant)" }}
-            >
-              Ready to Experience Essencea?
+      <section className="about-bg-section">
+        <div className="w-layout-blockcontainer container w-container">
+          <Reveal className="about-bg-wrap" direction="up">
+            <img
+              src={hx("674818a429e558b86776a189_about-vector-02.svg")}
+              alt=""
+              className="about-vector"
+            />
+            <h2 className="about-bg-title">
+              At {site.name}, we believe that looking good is more than just a
+              style it&apos;s an experience. Our journey began with a passion
+              for creating personalized beauty services that make everyone feel
+              confident and empowered.
             </h2>
-            <p
-              className="text-base text-gray-300 mb-8"
-              style={{ fontFamily: "var(--font-jost)" }}
-            >
-              Visit us at Grand Apartment, Dak Bungalow Road, Patna
-            </p>
-            <Button href="/booking">Book Your Appointment</Button>
-          </AnimatedSection>
+          </Reveal>
+          <Reveal className="counter-flex" direction="up">
+            <div className="counter-item center">
+              <h2 className="counter-title light">
+                10<span className="counter-span">K</span>
+              </h2>
+              <div className="text-white">Happy clients</div>
+            </div>
+            <div className="counter-divider light" />
+            <div className="counter-item center">
+              <h2 className="counter-title light">
+                15<span className="counter-span">+</span>
+              </h2>
+              <div className="text-white">Years of experience</div>
+            </div>
+            <div className="counter-divider light" />
+            <div className="counter-item center">
+              <h2 className="counter-title light">
+                7<span className="counter-span">K</span>
+              </h2>
+              <div className="text-white">Beauty treatments performed</div>
+            </div>
+            <div className="counter-divider light" />
+            <div className="counter-item center">
+              <h2 className="counter-title light">
+                50<span className="counter-span">+</span>
+              </h2>
+              <div className="text-white">Stylists trained</div>
+            </div>
+          </Reveal>
         </div>
       </section>
+
+      <section className="about-detail-section section-spacing">
+        <div className="w-layout-blockcontainer container w-container">
+          <Reveal className="w-layout-grid grid-about-detail" direction="up">
+            <div className="about-content">
+              <div>
+                <h2>Why choose {site.name}?</h2>
+                <p className="no-margin">
+                  Here&rsquo;s why we&rsquo;re your best choice for luxury
+                  beauty care
+                </p>
+              </div>
+              <div className="about-list-item-wrap">
+                {[
+                  "Experienced stylists",
+                  "High-Quality products",
+                  "Personalized consultation",
+                  "Luxurious salon experience",
+                  "Luxury environment",
+                ].map((item) => (
+                  <div className="about-list-item" key={item}>
+                    <img
+                      src={hx("67482342f17cea61a24efa66_check-icon.svg")}
+                      alt=""
+                      className="about-list-icon"
+                    />
+                    <div className="about-list-text">{item}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="about-detail-image-wrap">
+              <img
+                src={hx("67483176b9cd09200f84e41e_about-image-03.avif")}
+                alt={`Treatment room at ${site.fullName}`}
+                className="about-detail-image"
+              />
+              <div className="about-detail-decorative-item">
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  alt=""
+                  className="about-detail-shape-one"
+                />
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  alt=""
+                  className="about-detail-shape-two"
+                />
+              </div>
+            </div>
+            <div className="our-mission-wrap">
+              <h2 className="our-mission-title">Our story</h2>
+              <p className="no-margin">
+                At {site.name}, we believe that looking good is more than just a
+                style it&rsquo;s a reflection of confidence, individuality, and
+                self-expression. Founded with a passion for creating
+                personalized beauty experiences, {site.name} has become a
+                trusted name for hair, skin, and bridal care in Patna.
+              </p>
+            </div>
+            <div className="our-mission-wrap">
+              <h2 className="our-mission-title">Our vision &amp; mission</h2>
+              <p className="no-margin">
+                We aim to create a space where clients feel pampered, relaxed,
+                and confident. Our vision is to be at the forefront of beauty
+                innovation, delivering styles that inspire and empower our
+                clients, while also maintaining a commitment to sustainability
+                and ethical practices.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <img
+          src={hx("67484cf501a9f19274bff5ca_about-vector-05.svg")}
+          alt=""
+          className="about-detail-vector"
+        />
+      </section>
+
+      <section className="team-simple-section section-spacing">
+        <div className="w-layout-blockcontainer container w-container">
+          <Reveal className="section-title text-center" direction="up">
+            <h2 className="no-margin">Our team</h2>
+          </Reveal>
+          <Reveal className="w-dyn-list" direction="up">
+            <div role="list" className="grid-team-simple w-dyn-items">
+              {teamMembers.map((member) => (
+                <div role="listitem" className="w-dyn-item" key={member.name}>
+                  <Link href="/contact" className="team-item w-inline-block">
+                    <div className="team-image-simple-wrap">
+                      <img
+                        src={hx(member.image)}
+                        alt=""
+                        className="team-image"
+                      />
+                      <div className="team-simple-shape-item">
+                        <img
+                          src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
+                          alt=""
+                          className="team-shape-one"
+                        />
+                        <img
+                          src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
+                          alt=""
+                          className="team-shape-two"
+                        />
+                      </div>
+                    </div>
+                    <div className="team-info">
+                      <h3 className="team-title">{member.name}</h3>
+                      <div className="team-position">{member.position}</div>
+                    </div>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal className="team-simple-button-wrap" direction="up">
+            <Link href="/contact" className="button-primary-1 w-button">
+              View all members
+            </Link>
+            <Link href="/contact" className="team-button-link">
+              Join us
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <Reveal
+        as="section"
+        className="location-two-section section-spacing"
+        direction="up"
+      >
+        <div className="w-layout-blockcontainer container w-container">
+          <div className="section-title text-center">
+            <h2 className="no-margin">Our locations</h2>
+          </div>
+          {/* Reference uses a hard 3-column .grid-location. With a single real
+              branch that leaves two empty columns, so one location renders in
+              a centred 980px .container-small instead. Add branches to
+              `locations` in @/data/site and the reference grid comes back. */}
+          <div
+            className={
+              locations.length > 1
+                ? "w-layout-grid grid-location"
+                : "container-small"
+            }
+          >
+            {locations.map((location) => (
+              <div className="location-item" key={location.title}>
+                <div className="location-image-wrap">
+                  <img
+                    src={hx(location.image)}
+                    alt=""
+                    className="location-image"
+                  />
+                  <div className="location-light-shape-item">
+                    <img
+                      src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                      alt=""
+                      className="location-shape-one"
+                    />
+                    <img
+                      src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                      alt=""
+                      className="location-shape-two"
+                    />
+                  </div>
+                </div>
+                <div className="location-info">
+                  <h3 className="location-title">{location.title}</h3>
+                  <div className="location-item-list-wrap">
+                    <div className="location-item-list">
+                      <img
+                        src={hx("6745a57ace88de64c07b12db_contact-icon-03.svg")}
+                        alt=""
+                        className="location-icon"
+                      />
+                      <div className="text-dark">{location.address}</div>
+                    </div>
+                    <a
+                      className="location-item-link w-inline-block"
+                      href={site.phoneHref}
+                    >
+                      <img
+                        src={hx("6745a57a91ed848dbeb147d6_contact-icon-01.svg")}
+                        alt=""
+                        className="location-icon"
+                      />
+                      <div>{site.phone}</div>
+                    </a>
+                  </div>
+                  <a
+                    className="location-button-link"
+                    href={mapsUrl(location.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on map
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </>
   );
 }

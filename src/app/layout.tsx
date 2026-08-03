@@ -1,60 +1,42 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { Footer } from "@/components/Footer";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
-  title: "Essencea Unisex Salon — Premium Hair, Skin & Beauty in Patna",
+  title: "Essencea Unisex Salon — Hair, Skin & Beauty in Patna",
   description:
-    "Book your appointment at Essencea Unisex Salon, Patna. Expert hair styling, skincare, bridal makeup, spa treatments & men's grooming. Walk-ins welcome.",
-  keywords: [
-    "salon patna",
-    "unisex salon patna",
-    "hair salon patna",
-    "bridal makeup patna",
-    "spa patna",
-    "essencea salon",
-    "best salon dak bungalow road",
-  ],
-  openGraph: {
-    title: "Essencea Unisex Salon — Premium Hair, Skin & Beauty in Patna",
-    description:
-      "Book your appointment at Essencea Unisex Salon, Patna. Expert hair styling, skincare, bridal makeup, spa treatments & men's grooming.",
-    type: "website",
-    locale: "en_IN",
-  },
+    "Book your appointment at Essencea Unisex Salon, Patna. Expert hair styling, skincare, bridal makeup, spa treatments and men's grooming.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable}`}>
-      <body className="min-h-screen flex flex-col antialiased">
+    <html lang="en" className={inter.variable}>
+      <head>
+        {/* Marks the document as JS-capable before first paint. globals.css
+            scopes every reveal's opacity:0 to `html.js`, so if this never runs
+            (JS off, script blocked) the content renders visible rather than
+            being stranded invisible. Must stay inline and synchronous. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
+      <body>
         <Navbar />
-        <main className="flex-1 main-content">{children}</main>
+        {children}
         <Footer />
-        <WhatsAppButton />
-        <MobileBottomNav />
       </body>
     </html>
   );

@@ -1,270 +1,148 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Phone, Mail, MapPin } from "lucide-react";
-import { siteConfig } from "@/data/siteConfig";
+import { hx, navLinks, site } from "@/data/site";
 
-function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-    </svg>
-  );
-}
+/** Reference splits both footer menus across a 2-column grid. */
+const half = Math.ceil(navLinks.length / 2);
+const pageLinkColumns = [navLinks.slice(0, half), navLinks.slice(half)];
 
-function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-    </svg>
-  );
-}
-
-function YoutubeIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  );
-}
+const socialLinks = [
+  { label: "Instagram", href: site.social.instagram },
+  { label: "Facebook", href: site.social.facebook },
+  { label: "YouTube", href: site.social.youtube },
+  { label: "WhatsApp", href: site.whatsapp },
+];
+const socialColumns = [socialLinks.slice(0, 2), socialLinks.slice(2)];
 
 export function Footer() {
   return (
-    <footer className="bg-salon-black text-white">
-      {/* Contact Bar */}
-      <div className="border-b border-white/10">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-center">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-light text-white"
-              style={{ fontFamily: "var(--font-cormorant)" }}
-            >
-              Contact us
-            </h2>
-            <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-4 h-4 text-gold" />
-                </span>
-                <a
-                  href={`tel:+${siteConfig.whatsapp}`}
-                  className="text-sm text-gray-300 hover:text-gold transition-colors"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  {siteConfig.phoneFormatted}
+    <footer className="footer">
+      <div className="footer-top-wrap">
+        <div className="w-layout-blockcontainer container w-container">
+          <div className="grid-footer-top">
+            <h2 className="footer-top-title">Contact us</h2>
+            <div className="footer-top-item-wrap">
+              <div className="footer-top-item">
+                <div className="footer-icon-round">
+                  <img
+                    src={hx("6745a57a91ed848dbeb147d6_contact-icon-01.svg")}
+                    alt=""
+                    className="footer-icon"
+                  />
+                </div>
+                <a className="footer-link-item" href={site.phoneHref}>
+                  {site.phone}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-4 h-4 text-gold" />
-                </span>
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-sm text-gray-300 hover:text-gold transition-colors"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  {siteConfig.email}
+              <div className="footer-top-item">
+                <div className="footer-icon-round">
+                  <img
+                    src={hx("6745a57adf1298b8748b364b_contact-icon-02.svg")}
+                    alt=""
+                    className="footer-icon"
+                  />
+                </div>
+                <a className="footer-link-item" href={`mailto:${site.email}`}>
+                  {site.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-4 h-4 text-gold" />
-                </span>
-                <span
-                  className="text-sm text-gray-300"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  {siteConfig.address}
-                </span>
+              <div className="footer-top-item">
+                <div className="footer-icon-round">
+                  <img
+                    src={hx("6745a57ace88de64c07b12db_contact-icon-03.svg")}
+                    alt=""
+                    className="footer-icon"
+                  />
+                </div>
+                <div className="footer-link-text">{site.address}</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Footer */}
-      <div className="relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 md:gap-16">
-            {/* Brand Column */}
-            <div>
-              <Link href="/" className="inline-block mb-5">
-                <Image
-                  src="/essencea-logo.jpeg"
-                  alt="Essencea Unisex Salon"
-                  width={150}
-                  height={60}
-                  className="h-14 w-auto object-contain brightness-0 invert"
+      <div className="footer-center-wrap">
+        <img
+          src={hx("67443cd86e3ecdde753d61cb_offer-bg.avif")}
+          alt=""
+          className="footer-bg"
+        />
+        <div className="container w-container">
+          <div className="footer-wrap">
+            <div className="footer-logo-wrap">
+              <Link href="/" className="footer-logo-link w-inline-block">
+                {/* Footer is always dark, so always the light-ink variant. */}
+                <img
+                  src="/essencea-logo-light.png"
+                  alt={`${site.fullName} logo`}
+                  className="footer-logo"
+                  style={{ objectFit: "contain", objectPosition: "left center" }}
                 />
               </Link>
-              <p
-                className="text-sm text-gray-400 leading-relaxed max-w-sm mb-8"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                At Essencea, we are committed to delivering personalized beauty
-                experiences that make you look and feel your absolute best.
+              <p className="footer-description">
+                At Essencea, we are committed to delivering personalized hair,
+                skin and beauty experiences.
               </p>
-
-              {/* Hours */}
-              <div>
-                <h3
-                  className="text-lg font-semibold text-gold mb-3"
-                  style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  Hours
-                </h3>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="text-sm text-gray-400"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      {siteConfig.hours.label}:
-                    </span>
-                    <span
-                      className="text-sm text-white"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      {siteConfig.hours.weekdays}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="text-sm text-gray-400"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      Sunday:
-                    </span>
-                    <span
-                      className="text-sm text-white"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      {siteConfig.hours.closed}
-                    </span>
-                  </div>
+              <div className="footer-timing-wrap">
+                <h2 className="footer-timing-title">Hours</h2>
+                <div className="footer-time-list">
+                  {site.hours.map((h) => (
+                    <div key={h.days} className="footer-time-list-item">
+                      <div className="footer-time-text">{h.days}</div>
+                      <div className="time-text">{h.time}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Page Links */}
-            <div>
-              <h3
-                className="text-lg font-semibold text-gold mb-5"
-                style={{ fontFamily: "var(--font-cormorant)" }}
-              >
-                Quick Links
-              </h3>
-              <div
-                className="space-y-3"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                {[
-                  { href: "/", label: "Home" },
-                  { href: "/about", label: "About" },
-                  { href: "/services", label: "Services" },
-                  { href: "/gallery", label: "Gallery" },
-                  { href: "/booking", label: "Book Appointment" },
-                  { href: "/blog", label: "Blog" },
-                  { href: "/contact", label: "Contact" },
-                ].map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="block text-sm text-gray-400 hover:text-gold hover:translate-x-1 transition-all duration-300"
-                  >
-                    {link.label}
-                  </Link>
+            {/* .grid-footer-menu is a 2-column grid, so both columns need a
+                .footer-links child or the second column renders empty. */}
+            <div className="footer-item">
+              <h2 className="footer-title">Page links</h2>
+              <div className="w-layout-grid grid-footer-menu">
+                {pageLinkColumns.map((column, i) => (
+                  <div key={i} className="footer-links">
+                    {column.map((link) => (
+                      <Link key={link.href} href={link.href} className="footer-link">
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Social + Newsletter */}
-            <div>
-              <h3
-                className="text-lg font-semibold text-gold mb-5"
-                style={{ fontFamily: "var(--font-cormorant)" }}
-              >
-                Follow Us
-              </h3>
-              <div className="flex gap-3 mb-8">
-                <a
-                  href={siteConfig.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-gold hover:border-gold hover:text-white transition-all duration-300"
-                  aria-label="Facebook"
-                >
-                  <FacebookIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href={siteConfig.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-gold hover:border-gold hover:text-white transition-all duration-300"
-                  aria-label="Instagram"
-                >
-                  <InstagramIcon className="w-4 h-4" />
-                </a>
-                <a
-                  href={siteConfig.social.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-gold hover:border-gold hover:text-white transition-all duration-300"
-                  aria-label="YouTube"
-                >
-                  <YoutubeIcon className="w-4 h-4" />
-                </a>
+            <div className="footer-item">
+              <h2 className="footer-title">Follow us</h2>
+              <div className="w-layout-grid grid-footer-menu">
+                {socialColumns.map((column, i) => (
+                  <div key={i} className="footer-links">
+                    {column.map((link) => (
+                      <a
+                        key={link.label}
+                        className="footer-link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
               </div>
-
-              <h3
-                className="text-lg font-semibold text-gold mb-3"
-                style={{ fontFamily: "var(--font-cormorant)" }}
-              >
-                Book Now
-              </h3>
-              <p
-                className="text-sm text-gray-400 mb-4"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                Ready to transform your look?
-              </p>
-              <Link
-                href="/booking"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-medium hover:shadow-lg hover:shadow-gold/25 transition-all duration-300"
-                style={{ fontFamily: "var(--font-jost)" }}
-              >
-                Book Appointment
-              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Decorative shapes */}
-        <div className="leaf-shape top-8 right-[20%] rotate-45" />
-        <div className="leaf-shape bottom-12 left-[15%] -rotate-12" />
-      </div>
-
-      {/* Copyright */}
-      <div className="border-t border-white/10">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-            <p
-              className="text-xs text-gray-500"
-              style={{ fontFamily: "var(--font-jost)" }}
-            >
-              © {new Date().getFullYear()} Essencea Unisex Salon. All rights
-              reserved.
+          <div className="footer-divider" />
+          {/* space-between with two children, matching the reference row. */}
+          <div className="footer-copyright-wrap">
+            <a className="footer-link" href={site.phoneHref}>
+              {site.phone}
+            </a>
+            <p className="footer-copyright">
+              © {new Date().getFullYear()} {site.fullName}. All rights reserved.
             </p>
-            <div
-              className="flex gap-5 text-xs text-gray-500"
-              style={{ fontFamily: "var(--font-jost)" }}
-            >
-              <Link href="/privacy" className="hover:text-gold transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="hover:text-gold transition-colors">
-                Terms of Service
-              </Link>
-            </div>
           </div>
         </div>
       </div>

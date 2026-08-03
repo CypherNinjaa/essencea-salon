@@ -1,297 +1,184 @@
-"use client";
+import type { Metadata } from "next";
+import { Reveal } from "@/components/Reveal";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { hx, locations, mapsUrl, site } from "@/data/site";
 
-import { useState } from "react";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { Button } from "@/components/ui/Button";
-import { LeafDivider } from "@/components/ui/LeafDivider";
-import { siteConfig } from "@/data/siteConfig";
-import { serviceCategories } from "@/data/services";
+export const metadata: Metadata = {
+  title: `Contact us | ${site.fullName}`,
+  description:
+    "Get in touch with Essencea Unisex Salon in Patna — opening hours, address, phone number and answers to the questions we hear most often.",
+};
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Build WhatsApp message
-    const msg = `Hi! I'm ${formData.name}.\n\nI'm interested in: ${formData.service || "your services"}\n\nMessage: ${formData.message}\n\nPhone: ${formData.phone}\nEmail: ${formData.email}`;
-    window.open(
-      `${siteConfig.whatsappUrl}?text=${encodeURIComponent(msg)}`,
-      "_blank"
-    );
-    setSubmitted(true);
-  };
-
   return (
     <>
-      {/* Inner Hero */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-salon-black overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67443cd86e3ecdde753d61cb_offer-bg.avif"
-            alt=""
-            fill
-            className="object-cover"
-          />
-        </div>
-        <div className="relative z-10 max-w-[800px] mx-auto px-4 text-center">
-          <span className="eyebrow inline-block mb-3">Get in Touch</span>
-          <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white"
-            style={{ fontFamily: "var(--font-cormorant)" }}
-          >
-            Contact Us
-          </h1>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section className="section-spacing bg-cream">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16">
-            {/* Contact Form */}
-            <AnimatedSection direction="left">
-              <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-gray-200/60">
-                <h2
-                  className="text-2xl font-semibold text-salon-black mb-2"
-                  style={{ fontFamily: "var(--font-cormorant)" }}
-                >
-                  Send Us a Message
-                </h2>
-                <p
-                  className="text-sm text-gray-400 mb-8"
-                  style={{ fontFamily: "var(--font-jost)" }}
-                >
-                  Fill out the form below and we&apos;ll get back to you via
-                  WhatsApp.
+      <Reveal as="section" className="contact-hero-section" direction="fade">
+        <div className="w-layout-blockcontainer container w-container">
+          <div className="section-title text-center">
+            <h1 className="no-margin">Get in touch</h1>
+          </div>
+          <div className="w-layout-grid grid-contact-hero">
+            <div className="contact-info">
+              <div className="time-title-wrap">
+                <h2 className="contact-title">Opening hours</h2>
+                <p className="contact-description">
+                  Our flexible hours accommodate busy schedules, and we offer
+                  both early morning and evening appointments to suit your
+                  needs.
                 </p>
-
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <span className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                      <Send className="w-7 h-7 text-green-600" />
-                    </span>
-                    <h3
-                      className="text-xl font-semibold text-salon-black mb-2"
-                      style={{ fontFamily: "var(--font-cormorant)" }}
-                    >
-                      Message Sent!
-                    </h3>
-                    <p
-                      className="text-sm text-gray-400"
-                      style={{ fontFamily: "var(--font-jost)" }}
-                    >
-                      We&apos;ll respond on WhatsApp shortly.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          Your Name
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={(e) =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          className="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-salon-black focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition-colors"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                          placeholder="John Doe"
-                        />
-                      </div>
-                      <div>
-                        <label
-                          className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          Email
-                        </label>
-                        <input
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) =>
-                            setFormData({ ...formData, email: e.target.value })
-                          }
-                          className="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-salon-black focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition-colors"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                          placeholder="john@email.com"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          Phone
-                        </label>
-                        <input
-                          type="tel"
-                          required
-                          value={formData.phone}
-                          onChange={(e) =>
-                            setFormData({ ...formData, phone: e.target.value })
-                          }
-                          className="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-salon-black focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition-colors"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                          placeholder="+91 98765 43210"
-                        />
-                      </div>
-                      <div>
-                        <label
-                          className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          Service Interest
-                        </label>
-                        <select
-                          value={formData.service}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              service: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-salon-black focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition-colors"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          <option value="">Select a service</option>
-                          {serviceCategories.map((cat) => (
-                            <option key={cat.id} value={cat.name}>
-                              {cat.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider"
-                        style={{ fontFamily: "var(--font-jost)" }}
-                      >
-                        Message
-                      </label>
-                      <textarea
-                        rows={4}
-                        value={formData.message}
-                        onChange={(e) =>
-                          setFormData({ ...formData, message: e.target.value })
-                        }
-                        className="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-salon-black focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold/30 transition-colors resize-none"
-                        style={{ fontFamily: "var(--font-jost)" }}
-                        placeholder="Tell us what you're looking for..."
-                      />
-                    </div>
-
-                    <Button type="submit" variant="primary">
-                      <Send className="w-4 h-4" />
-                      Send via WhatsApp
-                    </Button>
-                  </form>
-                )}
               </div>
-            </AnimatedSection>
-
-            {/* Info Panel */}
-            <AnimatedSection delay={0.15} direction="right">
-              <div className="space-y-6">
-                {[
-                  {
-                    icon: MapPin,
-                    label: "Address",
-                    value: siteConfig.address,
-                  },
-                  {
-                    icon: Phone,
-                    label: "Phone",
-                    value: siteConfig.phoneFormatted,
-                    href: `tel:+${siteConfig.whatsapp}`,
-                  },
-                  {
-                    icon: Mail,
-                    label: "Email",
-                    value: siteConfig.email,
-                    href: `mailto:${siteConfig.email}`,
-                  },
-                  {
-                    icon: Clock,
-                    label: "Hours",
-                    value: `${siteConfig.hours.label}: ${siteConfig.hours.weekdays}`,
-                  },
-                ].map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200/60 hover:border-gold/20 hover:shadow-md transition-all duration-300"
-                  >
-                    <span className="w-11 h-11 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-gold" />
-                    </span>
-                    <div>
-                      <span
-                        className="text-xs text-gray-400 uppercase tracking-wider block mb-1"
-                        style={{ fontFamily: "var(--font-jost)" }}
-                      >
-                        {item.label}
-                      </span>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-sm text-salon-black hover:text-gold transition-colors"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <span
-                          className="text-sm text-salon-black"
-                          style={{ fontFamily: "var(--font-jost)" }}
-                        >
-                          {item.value}
-                        </span>
-                      )}
+              <div className="time-info">
+                <div className="time-list">
+                  {site.hours.map((slot) => (
+                    <div className="time-list-item" key={slot.days}>
+                      <div className="time-list-title">{slot.days}</div>
+                      <div className="time-text">{slot.time}</div>
                     </div>
-                  </div>
-                ))}
-
-                <LeafDivider className="py-4" />
-
-                {/* Google Map */}
-                <div className="rounded-2xl overflow-hidden h-[300px] border border-gray-200/60">
-                  <iframe
-                    src={siteConfig.mapEmbedUrl}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Essencea Salon Location"
-                  />
+                  ))}
                 </div>
+                {/* Reference points this at /appointment, which is out of
+                    scope. On the contact page itself a self-link is useless,
+                    so the CTA dials the salon — the action the FAQ describes. */}
+                <a className="button-white w-button" href={site.phoneHref}>
+                  Book an appointment
+                </a>
               </div>
-            </AnimatedSection>
+              <div className="time-shape-item">
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  loading="eager"
+                  alt=""
+                  className="time-shape-one"
+                />
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  loading="eager"
+                  alt=""
+                  className="time-shape-two"
+                />
+              </div>
+            </div>
+            <div className="contact-image-wrap">
+              <img
+                src={hx("674993d4f3f9df45bc5d2d70_contact-image.avif")}
+                loading="eager"
+                sizes="(max-width: 479px) 94vw, (max-width: 991px) 96vw, (max-width: 1279px) 95vw, (max-width: 1919px) 96vw, 1420px"
+                srcSet={`${hx("674993d4f3f9df45bc5d2d70_contact-image-p-500.avif")} 500w, ${hx("674993d4f3f9df45bc5d2d70_contact-image.avif")} 800w`}
+                alt={`The styling floor at ${site.fullName}`}
+                className="contact-image"
+              />
+              <div className="contact-shape-item">
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  loading="eager"
+                  alt=""
+                  className="contact-shape-one"
+                />
+                <img
+                  src={hx("673dad3d71e0f65e1b93121b_shape-01.svg")}
+                  loading="eager"
+                  alt=""
+                  className="contact-shape-two"
+                />
+              </div>
+            </div>
           </div>
         </div>
+      </Reveal>
+
+      <section className="location-section section-spacing">
+        <div className="w-layout-blockcontainer container w-container">
+          <Reveal className="section-title text-center" direction="fade">
+            <h2 className="no-margin">Our locations</h2>
+          </Reveal>
+          {/* Reference uses a hard 3-column .grid-location. With a single real
+              branch that leaves two empty columns, so one location renders in
+              the 980px .container-small this page already uses for the FAQ.
+              Add branches to `locations` and the reference grid comes back. */}
+          <Reveal
+            className={
+              locations.length > 1
+                ? "w-layout-grid grid-location"
+                : "container-small"
+            }
+            direction="fade"
+          >
+            {locations.map((location) => (
+              <div className="location-item" key={location.title}>
+                <div className="location-image-wrap">
+                  <img
+                    src={hx(location.image)}
+                    loading="eager"
+                    alt=""
+                    className="location-image"
+                  />
+                  <div className="location-shape-item">
+                    <img
+                      src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
+                      loading="eager"
+                      alt=""
+                      className="location-shape-one"
+                    />
+                    <img
+                      src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
+                      loading="eager"
+                      alt=""
+                      className="location-shape-two"
+                    />
+                  </div>
+                </div>
+                <div className="location-info">
+                  <h3 className="location-title">{location.title}</h3>
+                  <div className="location-item-list-wrap">
+                    <div className="location-item-list">
+                      <img
+                        src={hx("6745a57ace88de64c07b12db_contact-icon-03.svg")}
+                        alt=""
+                        className="location-icon"
+                      />
+                      <div className="text-dark">{location.address}</div>
+                    </div>
+                    <a
+                      className="location-item-link w-inline-block"
+                      href={site.phoneHref}
+                    >
+                      <img
+                        src={hx("6745a57a91ed848dbeb147d6_contact-icon-01.svg")}
+                        alt=""
+                        className="location-icon"
+                      />
+                      <div>{site.phone}</div>
+                    </a>
+                  </div>
+                  <a
+                    className="location-button-link"
+                    href={mapsUrl(location.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on map
+                  </a>
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </section>
+
+      <Reveal
+        as="section"
+        className="faqs-simple-section section-spacing"
+        direction="fade"
+      >
+        <div className="w-layout-blockcontainer container-small w-container">
+          <div className="section-title text-center">
+            <h2>Frequently asked questions</h2>
+          </div>
+          {/* Same four Q&As as the reference, already shared with the home
+              page's `.faqs-section` — reused rather than duplicated. */}
+          <FaqAccordion />
+        </div>
+      </Reveal>
     </>
   );
 }

@@ -1,128 +1,75 @@
-export interface BlogPost {
-  id: string;
-  title: string;
+/**
+ * Static stand-in for the reference's Webflow CMS "Blog posts" collection.
+ *
+ * Six posts, matching the reference's own count and card layout. Titles are
+ * held to the reference's length band (~35-52 chars) so `.blog-title` wraps to
+ * the same number of lines and card heights stay identical.
+ *
+ * Detail pages are out of scope, so every card links to /blog. `slug` is kept
+ * as the React key and as the eventual detail-page path.
+ */
+export type BlogPost = {
   slug: string;
-  excerpt: string;
-  category: string;
-  image: string;
+  title: string;
   date: string;
-  author: string;
-  readTime: string;
-}
+  category: string;
+  excerpt: string;
+  image: string;
+};
 
 export const blogPosts: BlogPost[] = [
   {
-    id: "bp1",
-    title: "10 Hair Care Tips for the Humid Indian Summer",
-    slug: "hair-care-tips-summer",
+    slug: "top-hair-trends-to-try-this-season",
+    title: "Top hair trends to try this season",
+    date: "December 2, 2024",
+    category: "Hair",
     excerpt:
-      "Beat the humidity with these expert-approved hair care tips that will keep your locks looking salon-fresh all summer long.",
-    category: "Hair Care",
-    image:
-      "https://cdn.prod.website-files.com/673b32698a2959171dee6dfe/6752b2c06a61b9cfc61e7610_blog-image-01.avif",
-    date: "July 28, 2026",
-    author: "Essencea Team",
-    readTime: "5 min read",
+      "From soft layers to lived-in colour, here are the looks our stylists are asked for most right now.",
+    image: "674d8877cda2bd151abaa674_blog-01.avif",
   },
   {
-    id: "bp2",
-    title: "The Ultimate Guide to Pre-Bridal Skincare",
-    slug: "pre-bridal-skincare-guide",
+    slug: "how-to-choose-the-right-hair-colour-for-your-skin-tone",
+    title: "How to choose the right hair colour for your skin tone",
+    date: "December 2, 2024",
+    category: "Colour",
     excerpt:
-      "Start your bridal prep months early with this comprehensive skincare routine that guarantees glowing skin on your big day.",
+      "Warm, cool or neutral — a quick guide to reading your undertone before you commit to a shade.",
+    image: "674d89051a64e637cbe10aaf_blog-02.avif",
+  },
+  {
+    slug: "5-secrets-to-a-clear-glowing-complexion",
+    title: "5 Secrets to a clear, glowing complexion",
+    date: "December 2, 2024",
+    category: "Skin",
+    excerpt:
+      "The small habits between facials that keep your skin calm, even and genuinely glowing.",
+    image: "674d891e4c5a966cbc90dc92_blog-03.avif",
+  },
+  {
+    slug: "how-to-protect-your-hair-from-seasonal-damage",
+    title: "How to protect your hair from seasonal damage",
+    date: "December 7, 2024",
+    category: "Hair care",
+    excerpt:
+      "Patna summers and dry winters both take a toll. Here is how to keep length and shine through it.",
+    image: "67540a5f6ca857205dbee1ba_blog-04.avif",
+  },
+  {
+    slug: "your-bridal-beauty-timeline-month-by-month",
+    title: "Your bridal beauty timeline, month by month",
+    date: "December 2, 2024",
     category: "Bridal",
-    image:
-      "https://cdn.prod.website-files.com/673b32698a2959171dee6dfe/6752b2fb52dc97b22804e47b_blog-image-02.avif",
-    date: "July 20, 2026",
-    author: "Essencea Team",
-    readTime: "7 min read",
-  },
-  {
-    id: "bp3",
-    title: "Men's Grooming Essentials: Beyond the Basic Haircut",
-    slug: "mens-grooming-essentials",
     excerpt:
-      "From beard care to skincare, discover the grooming essentials every modern man needs in his routine.",
-    category: "Grooming",
-    image:
-      "https://cdn.prod.website-files.com/673b32698a2959171dee6dfe/6752b3c96a61b9cfc61f12f3_blog-image-03.avif",
-    date: "July 15, 2026",
-    author: "Essencea Team",
-    readTime: "4 min read",
-  },
-];
-
-export const galleryImages = [
-  {
-    id: "g1",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/674559b3163d19f625dd4d0d_gallery-image-01.avif",
-    category: "Hair",
-    caption: "Precision layered haircut",
+      "Book the right treatment at the right time so everything peaks on the morning of the wedding.",
+    image: "674d8963c32d54f70dc95a27_blog-05.avif",
   },
   {
-    id: "g2",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67455b15bd95853a72eee8ae_gallery-image-02.avif",
-    category: "Hair",
-    caption: "Balayage highlights",
-  },
-  {
-    id: "g3",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67455b15163d19f625de7f74_gallery-image-03.avif",
-    category: "Skin",
-    caption: "Luxury facial treatment",
-  },
-  {
-    id: "g4",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/674067243f7e1cf0cc6ead94_service-image-01.avif",
-    category: "Hair",
-    caption: "Expert styling session",
-  },
-  {
-    id: "g5",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67406e7c24aa37d807fed668_service-image-02.avif",
-    category: "Skin",
-    caption: "Rejuvenating skin treatment",
-  },
-  {
-    id: "g6",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67407185032b34ce3bbfedd9_service-image-03.avif",
+    slug: "spa-rituals-that-undo-a-long-week",
+    title: "Spa rituals that undo a long week",
+    date: "December 2, 2024",
     category: "Spa",
-    caption: "Relaxing spa therapy",
-  },
-  {
-    id: "g7",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/6746c8023ce467ab05ceb4f0_service-image-04.avif",
-    category: "Hair",
-    caption: "Modern men's cut",
-  },
-  {
-    id: "g8",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/6746c8012db1606ad0a6afbb_service-image-05.avif",
-    category: "Hair",
-    caption: "Vibrant hair coloring",
-  },
-  {
-    id: "g9",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/67528bbf233bbfdb12db304b_service-image-10.avif",
-    category: "Bridal",
-    caption: "Bridal styling perfection",
-  },
-  {
-    id: "g10",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/6746c8010ab6554538eb10ae_service-image-07.avif",
-    category: "Makeup",
-    caption: "Glamorous party makeup",
-  },
-  {
-    id: "g11",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/6749a70eed852d8a2b771dad_service-image-08.avif",
-    category: "Hair",
-    caption: "Professional hair styling",
-  },
-  {
-    id: "g12",
-    url: "https://cdn.prod.website-files.com/673b32698a2959171dee6dfc/6749a70f6dd4cc6935f633f0_service-image-09.avif",
-    category: "Nails",
-    caption: "Nail art & care",
+    excerpt:
+      "Massage, body polish and scalp therapy — what to pick when you only have one free hour.",
+    image: "674d89898c56d9cf02d32034_blog-06.avif",
   },
 ];

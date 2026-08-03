@@ -1,0 +1,49 @@
+/** Single source of truth for business details used across the site. */
+export const site = {
+  name: "Essencea",
+  fullName: "Essencea Unisex Salon",
+  phone: "+91 92644 31944",
+  phoneHref: "tel:+919264431944",
+  whatsapp: "https://wa.me/919264431944",
+  email: "essenceasalon@gmail.com",
+  address: "Grand Apartment, Dak Bungalow Road, Patna",
+  hours: [
+    { days: "Mon-Fri:", time: "10 AM – 8 PM" },
+    { days: "Sat-Sun:", time: "10 AM – 8 PM" },
+  ],
+  social: {
+    facebook: "https://www.facebook.com/share/1BbPkfDzw7/?mibextid=wwXIfr",
+    instagram: "https://www.instagram.com/essencea.salon?igsh=MTI1ZnY0ZHRzYTM3Nw==",
+    youtube: "https://youtube.com/@essenceastudio?si=QYM7U_IeFALGYbic",
+  },
+} as const;
+
+/** Asset base for the extracted Hairlux media in /public/hx. */
+export const hx = (file: string) => `/hx/${file}`;
+
+/**
+ * Real Essencea locations. The reference template shows three branches in a
+ * 3-column grid; Essencea has one, so the pages render a single centred card
+ * rather than inventing addresses. Add entries here and both the contact and
+ * about pages pick them up (they switch to the reference grid at 2+).
+ */
+export const locations = [
+  {
+    title: `${site.name} — Dak Bungalow Road`,
+    address: site.address,
+    image: "67499d3e5a64a971681f6f3f_location-image-01.avif",
+  },
+] as const;
+
+export const mapsUrl = (address: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+
+export const navLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+] as const;
