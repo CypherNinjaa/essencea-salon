@@ -42,6 +42,10 @@ function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const linkClass = dark ? "nav-link-dark" : "nav-link";
+  /* Webflow's JS adds .w--nav-link-open to each link while the mobile menu is
+     open — that's the `display: block` that stacks them. Without IX2 the links
+     stay inline-block and run together on one line. */
+  const openClass = menuOpen ? " w--nav-link-open" : "";
 
   useEffect(() => {
     if (!open) return;
@@ -63,7 +67,7 @@ function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
     <Link
       key={link.href}
       href={link.href}
-      className={`${linkClass} w-nav-link${isCurrent(link.href) ? " w--current" : ""}`}
+      className={`${linkClass} w-nav-link${openClass}${isCurrent(link.href) ? " w--current" : ""}`}
       aria-current={isCurrent(link.href) ? "page" : undefined}
     >
       {link.label}
@@ -87,11 +91,14 @@ function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
       <div
         ref={wrapRef}
         className={`dropdown w-dropdown${open ? " w--open" : ""}`}
+        /* .w-dropdown is inline-block; in the stacked mobile menu it needs to
+           be a full-width block like the links around it. */
+        style={menuOpen ? { display: "block" } : undefined}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
       >
         <div
-          className={`dropdown-toggle ${linkClass} w-dropdown-toggle${open ? " w--open" : ""}`}
+          className={`dropdown-toggle ${linkClass} w-dropdown-toggle${openClass}${open ? " w--open" : ""}`}
           role="button"
           tabIndex={0}
           aria-expanded={open}
@@ -234,7 +241,7 @@ export function Navbar() {
             {/* Two variants, mirroring the reference's hairlux.svg /
                 hairlux-dark.svg pair: dark ink on the light-background routes,
                 white on the transparent-over-dark-hero navbar. Built by
-                scripts/build-logo.mjs from public/essencea-mark.png. */}
+                scripts/build-logo.mjs from assets/essencea-mark.png. */}
             <img
               src={dark ? "/essencea-logo-dark.png" : "/essencea-logo-light.png"}
               alt={`${site.fullName} logo`}

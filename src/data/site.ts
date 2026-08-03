@@ -43,7 +43,20 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Membership", href: "/membership" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/**
+ * Google Maps embed for the contact page.
+ *
+ * Deliberately the keyless `?q=&output=embed` form: the signed Embed API needs
+ * a billable key, and shipping one in client HTML would expose it. This variant
+ * needs no key and no account. Swap to the Embed API if the pin ever needs to
+ * be a specific Place ID rather than an address search.
+ */
+export const mapsEmbedUrl = (address: string) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;

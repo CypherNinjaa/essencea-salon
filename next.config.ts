@@ -1,15 +1,7 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.prod.website-files.com",
-        pathname: "/**",
-      },
-    ],
-  },
-};
+/* All imagery is served locally from public/hx, so no remote image hosts are
+   needed. remotePatterns is deliberately empty. */
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

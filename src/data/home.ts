@@ -115,30 +115,54 @@ export const aboutFeatures = [
   },
 ];
 
+/**
+ * ============================================================================
+ * PLACEHOLDER REVIEWS — MUST BE REPLACED WITH REAL ONES BEFORE LAUNCH
+ * ============================================================================
+ *
+ * These are NOT real customer reviews. An earlier pass generated plausible
+ * names and quotes to fill the reference template's testimonial slider; that
+ * was a mistake and has been replaced with obviously-unfinished text.
+ *
+ * Publishing invented reviews is fabricated social proof. In India it is also
+ * a prohibited unfair trade practice under the Consumer Protection Act 2019
+ * and the BIS guidelines on online reviews (IS 19000:2022), so this must not
+ * ship as-is.
+ *
+ * To go live: replace each entry with a real, attributable review the customer
+ * has agreed to have published, then set `reviewsArePlaceholder` to false. Real
+ * Google reviews can be quoted with attribution; do not paraphrase them into
+ * new text.
+ *
+ * The `image` fields point at reference stock photos of people who are not
+ * Essencea customers — swap or drop them alongside the text.
+ */
+export const reviewsArePlaceholder = true;
+
 export const testimonials = [
   {
     image: "67456add79052422bac8f793_testimonial-image-01.avif",
-    text: "The team listened closely to what I wanted and the colour came out exactly right. Easily the most cared-for I have felt at a salon in Patna.",
-    service: "Precision Haircut & Colour",
-    name: "Ananya S.",
+    text: "Review text pending — replace with a real customer review before launch.",
+    service: "Service — TBC",
+    name: "Client name — TBC",
   },
   {
     image: "67456addad8ca04b6d1dd406_testimonial-image-04.avif",
-    text: "The salon is calm and spotless, and my facial left my skin genuinely glowing for weeks.",
-    service: "Facial & Spa Therapy",
-    name: "Priya K.",
+    text: "Review text pending — replace with a real customer review before launch.",
+    service: "Service — TBC",
+    name: "Client name — TBC",
   },
   {
     image: "67456ade4ac9ab59c6264b95_testimonial-image-03.avif",
-    text: "Finding a barber who gets the shape right is hard, and they have nailed it every single visit.",
-    service: "Men's Grooming",
-    name: "Rohit M.",
+    text: "Review text pending — replace with a real customer review before launch.",
+    service: "Service — TBC",
+    name: "Client name — TBC",
   },
   {
     image: "67456add52e3879cd3ff8cab_testimonial-image-02.avif",
-    text: "They did my bridal hair and makeup and it held up beautifully through a very long day. I would recommend them to anyone.",
-    service: "Bridal Hair & Makeup",
-    name: "Sneha R.",
+    text: "Review text pending — replace with a real customer review before launch.",
+    service: "Service — TBC",
+    name: "Client name — TBC",
   },
 ];
 

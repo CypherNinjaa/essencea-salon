@@ -79,6 +79,42 @@ html.js [data-reveal].is-visible {
   }
 }
 
+/* Floating WhatsApp button — net-new, the reference has no FAB to inherit
+   from, so this is the minimum for a fixed circular button. Colours are the
+   reference's own tokens plus WhatsApp's brand green, which is required for
+   recognisability. z-index stays under the nav overlay's own stacking. */
+.whatsapp-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--border-radius--lg);
+  background-color: #25d366;
+  color: var(--color--white);
+  box-shadow: 0 6px 20px rgba(29, 38, 27, 0.28);
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  transform: scale(1.06);
+  box-shadow: 0 8px 26px rgba(29, 38, 27, 0.36);
+}
+@media screen and (max-width: 479px) {
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
 /* Marquee — Webflow drives these with IX2 transforms; CSS keyframes match. */
 .marquee-track {
   display: flex;

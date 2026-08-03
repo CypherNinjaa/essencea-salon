@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { hx, locations, mapsUrl, site } from "@/data/site";
+import { hx, locations, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `Contact us | ${site.fullName}`,
@@ -161,6 +161,34 @@ export default function ContactPage() {
                 </div>
               </div>
             ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* The reference template has no map section, so this is net-new. It
+          reuses .location-section / .section-title for the shell and only sizes
+          the iframe inline, since an iframe has no reference analogue. Lazy so
+          it never blocks first paint; the embed is keyless (see mapsEmbedUrl). */}
+      <section className="location-section section-spacing-bottom">
+        <div className="w-layout-blockcontainer container w-container">
+          <Reveal className="section-title text-center" direction="fade">
+            <h2 className="no-margin">Find us</h2>
+          </Reveal>
+          <Reveal className="location-image-wrap" direction="fade">
+            <iframe
+              src={mapsEmbedUrl(site.address)}
+              title={`Map showing ${site.fullName}, ${site.address}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              style={{
+                display: "block",
+                width: "100%",
+                height: 460,
+                border: 0,
+                borderRadius: "var(--border-radius--md)",
+              }}
+            />
           </Reveal>
         </div>
       </section>
