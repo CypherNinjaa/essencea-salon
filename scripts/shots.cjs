@@ -1,4 +1,5 @@
 /* Screenshot helper: viewport-accurate captures at several scroll stops. */
+/* eslint-disable @typescript-eslint/no-require-imports */
 const puppeteer = require("puppeteer-core");
 
 (async () => {
