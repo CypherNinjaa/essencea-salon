@@ -1,40 +1,46 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GetCountries } from "react-country-state-city";
 import { homeServices } from "@/data/home";
 import { site } from "@/data/site";
 
-/**
- * Compact contact form for the home page footer section.
- *
- * Same contract as the booking form: frontend-only, so submitting opens
- * WhatsApp with the message pre-filled to the salon. Kept to three fields
- * (name, phone, interest) — every extra field costs conversions, and the
- * salon confirms details in the chat anyway.
- */
 type Fields = {
   name: string;
+  countryCode: string;
   phone: string;
   service: string;
   message: string;
 };
 
-const EMPTY: Fields = { name: "", phone: "", service: "", message: "" };
+const EMPTY: Fields = {
+  name: "",
+  countryCode: "+91",
+  phone: "",
+  service: "",
+  message: "",
+};
 
 type Errors = Partial<Record<keyof Fields, string>>;
+
+type CountryItem = {
+  id: number;
+  name: string;
+  phone_code: string;
+  emoji?: string;
+  iso2?: string;
+};
 
 function validate(values: Fields): Errors {
   const errors: Errors = {};
 
   if (!values.name.trim()) errors.name = "Please tell us your name.";
 
-  // Same permissive Indian-mobile check as the booking form.
   const digits = values.phone.replace(/\D/g, "");
-  const local = digits.replace(/^(91|0)/, "");
   if (!values.phone.trim()) {
     errors.phone = "Please add your phone number.";
-  } else if (!/^[6-9]\d{9}$/.test(local)) {
-    errors.phone = "That does not look like a 10-digit mobile number.";
+  } else if (digits.length < 7 || digits.length > 13) {
+    errors.phone = "Please enter a valid mobile number.";
   }
 
   return errors;
@@ -45,7 +51,7 @@ function buildWhatsAppUrl(values: Fields) {
     `Hi ${site.name}, I have a question.`,
     "",
     `Name: ${values.name.trim()}`,
-    `Phone: ${values.phone.trim()}`,
+    `Phone: ${values.countryCode} ${values.phone.trim()}`,
     values.service ? `Interested in: ${values.service}` : null,
     values.message.trim() ? `Message: ${values.message.trim()}` : null,
   ].filter(Boolean);
@@ -58,7 +64,31 @@ export function HomeContactForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   const [blocked, setBlocked] = useState(false);
+  const [countryList, setCountryList] = useState<CountryItem[]>([]);
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    GetCountries()
+      .then((res: unknown) => {
+        if (mounted && Array.isArray(res)) {
+          const list = res as CountryItem[];
+          // Move India (+91) to the top of the country code list as default
+          const indiaIndex = list.findIndex(
+            (c) => c.phone_code === "91" || c.iso2 === "IN"
+          );
+          if (indiaIndex > 0) {
+            const [india] = list.splice(indiaIndex, 1);
+            list.unshift(india);
+          }
+          setCountryList(list);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const set =
     (field: keyof Fields) =>
@@ -137,14 +167,47 @@ export function HomeContactForm() {
             <label htmlFor="contact-phone" className="w-form-label">
               Phone number
             </label>
-            <input
-              {...fieldProps("phone")}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              placeholder="10-digit mobile number"
-              className="form-input dark-input w-input"
-            />
+            <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+              <select
+                {...fieldProps("countryCode")}
+                className="form-select dark-input w-select"
+                style={{
+                  width: "125px",
+                  minWidth: "125px",
+                  flexShrink: 0,
+                  paddingLeft: "8px",
+                  paddingRight: "20px",
+                  fontSize: "13.5px",
+                  fontWeight: 500,
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                }}
+                aria-label="Country Code"
+              >
+                {countryList.length > 0 ? (
+                  countryList.map((c) => (
+                    <option
+                      key={`${c.iso2 || c.name}-${c.id}`}
+                      value={`+${c.phone_code}`}
+                    >
+                      {c.emoji ? `${c.emoji} ` : ""}+{c.phone_code} ({c.iso2 || c.name})
+                    </option>
+                  ))
+                ) : (
+                  <option value="+91">🇮🇳 +91 (IN)</option>
+                )}
+              </select>
+              <input
+                {...fieldProps("phone")}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="10-digit mobile number"
+                className="form-input dark-input w-input"
+                style={{ flex: 1 }}
+              />
+            </div>
             {errorFor("phone")}
           </div>
         </div>

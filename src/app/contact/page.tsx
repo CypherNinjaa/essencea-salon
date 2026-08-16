@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { HomeContactForm } from "@/components/sections/HomeContactForm";
 import { hx, locations, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -160,6 +161,20 @@ export default function ContactPage() {
               </div>
             ))}
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section-spacing hp-section--tint">
+        <div className="container w-container">
+          <div className="container-small" style={{ margin: "0 auto" }}>
+            <Reveal className="hp-form-card" direction="up">
+              <h2 className="hp-form-card-title">Send us a message</h2>
+              <p className="hp-form-card-sub">
+                Have a question? Send us a quick message on WhatsApp and we will get back to you immediately.
+              </p>
+              <HomeContactForm />
+            </Reveal>
+          </div>
         </div>
       </section>
 

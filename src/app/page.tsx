@@ -15,6 +15,7 @@ import {
 } from "@/components/icons";
 import { HomeContactForm } from "@/components/sections/HomeContactForm";
 import { HomeWorkGrid } from "@/components/sections/HomeWorkGrid";
+import { TeamGrid } from "@/components/sections/TeamGrid";
 import { homeServices, team } from "@/data/home";
 import { hx, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
 
@@ -76,11 +77,12 @@ export default function Home() {
               </a>
             </div>
             <div className="hp-hero-meta">
-              <span className="hp-hero-meta-item">
-                <ClockIcon size={18} />
-                {site.hours[0].days.replace(":", "")} {site.hours[0].time}
-                &nbsp;·&nbsp;
-                {site.hours[1].days.replace(":", "")} {site.hours[1].time}
+              <span className="hp-hero-meta-item hp-hero-hours-item">
+                <ClockIcon size={18} className="hp-hero-clock-icon" />
+                <span className="hp-hero-hours-list">
+                  <span>{site.hours[0].days.replace(":", "")} {site.hours[0].time}</span>
+                  <span>{site.hours[1].days.replace(":", "")} {site.hours[1].time}</span>
+                </span>
               </span>
               <span className="hp-hero-social">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
@@ -147,34 +149,7 @@ export default function Home() {
       </section>
 
       {/* 3 — team */}
-      <section className="hp-section hp-section--tint" id="team">
-        <div className="container w-container">
-          <Reveal className="hp-head hp-head--center" direction="up">
-            <span className="hp-eyebrow">Our team</span>
-            <h2 className="hp-title">The people behind the chair</h2>
-            <p className="hp-sub">
-              A small team of specialists you can ask for by name.
-            </p>
-          </Reveal>
-          <div className="hp-team-grid">
-            {team.map((member, i) => (
-              <Reveal key={member.name} direction="up" delay={i * 80}>
-                <figure className="hp-team-card">
-                  <img
-                    src={member.image}
-                    alt={`${member.name}, ${member.position} at ${site.fullName}`}
-                    loading="lazy"
-                  />
-                  <figcaption className="hp-team-info">
-                    <h3 className="hp-team-name">{member.name}</h3>
-                    <div className="hp-team-role">{member.position}</div>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TeamGrid showButton={false} />
 
       {/* 4 — our work */}
       <section className="hp-section" id="work">

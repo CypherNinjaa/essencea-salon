@@ -2,35 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { hx, locations, mapsUrl, site } from "@/data/site";
+import { TeamGrid } from "@/components/sections/TeamGrid";
 
 export const metadata: Metadata = {
   title: `About us | ${site.fullName}`,
   description:
     "Meet Essencea Unisex Salon in Patna — our story, our stylists, and the personalised hair, skin, spa and bridal care we have built our name on.",
 };
-
-const teamMembers = [
-  {
-    name: "Priya Sharma",
-    position: "Color Specialist",
-    image: "674571d92268108f6ef066f9_team-image-01.avif",
-  },
-  {
-    name: "Rahul Verma",
-    position: "Men’s Grooming Expert",
-    image: "67457205376a661af527f5c8_team-image-02.avif",
-  },
-  {
-    name: "Ananya Singh",
-    position: "Bridal & Makeup Artist",
-    image: "6745722973dd01e744647889_team-image-03.avif",
-  },
-  {
-    name: "Vikram Chauhan",
-    position: "Skin & Spa Therapist",
-    image: "6745727cae6feead9e89fd37_team-image-04.avif",
-  },
-];
 
 
 export default function AboutPage() {
@@ -188,54 +166,7 @@ export default function AboutPage() {
         />
       </section>
 
-      <section className="team-simple-section section-spacing">
-        <div className="w-layout-blockcontainer container w-container">
-          <Reveal className="section-title text-center" direction="up">
-            <h2 className="no-margin">Our team</h2>
-          </Reveal>
-          <Reveal className="w-dyn-list" direction="up">
-            <div role="list" className="grid-team-simple w-dyn-items">
-              {teamMembers.map((member) => (
-                <div role="listitem" className="w-dyn-item" key={member.name}>
-                  <Link href="/contact" className="team-item w-inline-block">
-                    <div className="team-image-simple-wrap">
-                      <img
-                        src={hx(member.image)}
-                        alt=""
-                        className="team-image"
-                      />
-                      <div className="team-simple-shape-item">
-                        <img
-                          src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
-                          alt=""
-                          className="team-shape-one"
-                        />
-                        <img
-                          src={hx("674845a0ad8b4ee3596d527d_shape-06.svg")}
-                          alt=""
-                          className="team-shape-two"
-                        />
-                      </div>
-                    </div>
-                    <div className="team-info">
-                      <h3 className="team-title">{member.name}</h3>
-                      <div className="team-position">{member.position}</div>
-                    </div>
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal className="team-simple-button-wrap" direction="up">
-            <Link href="/contact" className="button-primary-1 w-button">
-              View all members
-            </Link>
-            <Link href="/contact" className="team-button-link">
-              Join us
-            </Link>
-          </Reveal>
-        </div>
-      </section>
+      <TeamGrid />
 
       <Reveal
         as="section"

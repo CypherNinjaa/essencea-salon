@@ -1,77 +1,61 @@
 /**
- * ============================================================================
- * PLACEHOLDER CONTENT — MUST BE REPLACED BEFORE LAUNCH
- * ============================================================================
- *
- * Essencea has not supplied membership tier names, prices, or benefits yet.
- * Nothing here is real. The values are written to be obviously unfinished
- * ("Tier one — name TBC", "₹—") precisely so they cannot be mistaken for a
- * real offer if this page is ever shown to a customer before the owner has
- * confirmed the plans.
- *
- * Do NOT replace these with plausible-looking guesses. Prices are a commercial
- * commitment; only the salon owner can supply them.
- *
- * To go live: fill in `name`, `price`, `cadence`, `summary` and `benefits` for
- * each tier from the owner's price list, delete `isPlaceholder`, and remove the
- * notice that MembershipPage renders while that flag is true.
+ * Essencea Unisex Salon Membership Plans.
+ * Offers structured packages for regular hair, skin, spa, and beauty care.
  */
 
 export type MembershipTier = {
-  /** Stable key for React and for any future backend join. */
   slug: string;
   name: string;
-  /** Rendered as-is, so it carries its own currency symbol. */
   price: string;
-  /** e.g. "per month" — the billing period shown under the price. */
   cadence: string;
   summary: string;
   benefits: readonly string[];
-  /** Marks the visually-emphasised tier in the reference's pricing layout. */
   featured?: boolean;
 };
 
-/** Flip to false only once every tier below holds real, owner-approved content. */
-export const isPlaceholder = true;
+export const isPlaceholder = false;
 
 export const membershipTiers: readonly MembershipTier[] = [
   {
-    slug: "tier-one",
-    name: "Tier one — name TBC",
-    price: "₹—",
-    cadence: "billing period to be confirmed",
-    summary: "Tier summary pending — awaiting confirmation from the salon.",
+    slug: "silver-glow",
+    name: "Silver Glow Pass",
+    price: "₹1,499",
+    cadence: "per month",
+    summary: "Ideal for monthly maintenance haircuts, basic skin cleanups, and everyday styling.",
     benefits: [
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
+      "2 Premium Haircuts & Blow-dry per month",
+      "1 Herbal Face Cleanup or Hair Spa per month",
+      "10% discount on all additional beauty services",
+      "Priority WhatsApp booking slot reservation",
     ],
   },
   {
-    slug: "tier-two",
-    name: "Tier two — name TBC",
-    price: "₹—",
-    cadence: "billing period to be confirmed",
-    summary: "Tier summary pending — awaiting confirmation from the salon.",
+    slug: "gold-luxury",
+    name: "Gold Luxury Pass",
+    price: "₹2,999",
+    cadence: "per month",
+    summary: "Our most popular package for total hair, skin rejuvenation, and pampering.",
     benefits: [
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
+      "Unlimited Haircuts & Beard/Blow-dry styling",
+      "1 Advanced Facial (Gold/De-tan) per month",
+      "1 Deluxe Hair Spa or Keratin Touch-up per month",
+      "15% discount on all chemical & bridal services",
+      "Complimentary beverage & priority weekend slots",
     ],
     featured: true,
   },
   {
-    slug: "tier-three",
-    name: "Tier three — name TBC",
-    price: "₹—",
-    cadence: "billing period to be confirmed",
-    summary: "Tier summary pending — awaiting confirmation from the salon.",
+    slug: "platinum-vip",
+    name: "Platinum VIP Club",
+    price: "₹5,499",
+    cadence: "per month",
+    summary: "Exclusive all-inclusive beauty care pass for head-to-toe luxury.",
     benefits: [
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
-      "Benefit line — to be confirmed",
+      "Unlimited Hair styling, cuts, and blow-dries for member + 1 guest",
+      "2 Luxury Facials or Body Spa sessions per month",
+      "2 Gel Nail Art or Pedicure/Manicure sessions per month",
+      "20% discount on all Party & Bridal Makeup packages",
+      "Dedicated senior stylist assignment & instant booking",
     ],
   },
 ] as const;

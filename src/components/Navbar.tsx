@@ -6,24 +6,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { hx, navLinks, site } from "@/data/site";
 
 /**
- * The reference ships two navbar variants. Light (`.navbar`) sits on a dark
- * hero; dark (`.navbar-dark`) is transparent with dark text, used on pages
- * whose hero starts on white. Reference usage: about + contact are dark.
+ * The navbar supports light (`.navbar`) on dark heroes, and dark (`.navbar-dark`)
+ * transparent with dark text on pages whose hero starts on white.
  */
 const DARK_ROUTES = ["/about", "/contact"];
 
-/** Top-level links the reference shows outside the dropdown. */
-const topLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-] as const;
-
-const tailLinks = [
-  { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-] as const;
-
-/** The navbar's own data-duration, i.e. the reference open/close timing. */
 const NAV_DURATION = 400;
 
 function useIsCurrent() {
@@ -33,50 +20,12 @@ function useIsCurrent() {
 }
 
 /**
- * The reference nav-menu, including the "Pages" dropdown. Rendered twice
- * (desktop + mobile overlay), so dropdown state is per-instance.
+ * The nav menu rendering top-level links directly in a single row.
  */
 function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
   const isCurrent = useIsCurrent();
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-
   const linkClass = dark ? "nav-link-dark" : "nav-link";
-  /* Webflow's JS adds .w--nav-link-open to each link while the mobile menu is
-     open — that's the `display: block` that stacks them. Without IX2 the links
-     stay inline-block and run together on one line. */
   const openClass = menuOpen ? " w--nav-link-open" : "";
-
-  useEffect(() => {
-    if (!open) return;
-    const onDocPointerDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onDocPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onDocPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  const navLink = (link: { label: string; href: string }) => (
-    <Link
-      key={link.href}
-      href={link.href}
-      className={`${linkClass} w-nav-link${openClass}${isCurrent(link.href) ? " w--current" : ""}`}
-      aria-current={isCurrent(link.href) ? "page" : undefined}
-    >
-      {link.label}
-    </Link>
-  );
-
-  // The reference splits its dropdown across a 2-column grid.
-  const half = Math.ceil(navLinks.length / 2);
-  const dropdownColumns = [navLinks.slice(0, half), navLinks.slice(half)];
 
   return (
     <nav
@@ -84,75 +33,22 @@ function NavMenu({ dark, menuOpen }: { dark: boolean; menuOpen?: boolean }) {
       role="navigation"
       {...(menuOpen ? { "data-nav-menu-open": "" } : {})}
     >
-      {topLinks.map(navLink)}
-
-      {/* Reference opens this on hover (data-hover="true") and on click.
-          Webflow's IX2 isn't loaded, so both are wired up here. */}
-      <div
-        ref={wrapRef}
-        className={`dropdown w-dropdown${open ? " w--open" : ""}`}
-        /* .w-dropdown is inline-block; in the stacked mobile menu it needs to
-           be a full-width block like the links around it. */
-        style={menuOpen ? { display: "block" } : undefined}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-      >
-        <div
-          className={`dropdown-toggle ${linkClass} w-dropdown-toggle${openClass}${open ? " w--open" : ""}`}
-          role="button"
-          tabIndex={0}
-          aria-expanded={open}
-          aria-haspopup="true"
-          onClick={() => setOpen((v) => !v)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              setOpen((v) => !v);
-            }
-          }}
+      {navLinks.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className={`${linkClass} w-nav-link${openClass}${isCurrent(link.href) ? " w--current" : ""}`}
+          aria-current={isCurrent(link.href) ? "page" : undefined}
         >
-          <div className="dropdown-icon w-icon-dropdown-toggle" aria-hidden="true" />
-          <div>Pages</div>
-        </div>
-        <nav className={`dropdown-list w-dropdown-list${open ? " w--open" : ""}`}>
-          <div className="grid-dropdown">
-            {dropdownColumns.map((column, i) => (
-              <div key={i}>
-                {column.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`dropdown-link w-dropdown-link${
-                      isCurrent(link.href) ? " w--current" : ""
-                    }`}
-                    aria-current={isCurrent(link.href) ? "page" : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
-          </div>
-        </nav>
-      </div>
-
-      {tailLinks.map(navLink)}
+          {link.label}
+        </Link>
+      ))}
     </nav>
   );
 }
 
 /**
  * Mobile panel host.
- *
- * The reference ships no `.w-nav-overlay` in its static markup — Webflow's JS
- * injects it on open. That matters because the stylesheet gives it
- * `overflow: hidden` with no height, and the menu inside it is
- * `position: absolute; top: 0` — so the overlay collapses to 0px and clips the
- * panel away entirely. Webflow's JS is what measures the menu and animates the
- * overlay's height; IX2 isn't loaded, so that happens here instead.
- *
- * Kept mounted while closing so the collapse animates rather than snapping,
- * and re-measured on resize/dropdown-toggle via ResizeObserver.
  */
 function NavOverlay({
   dark,
@@ -177,8 +73,6 @@ function NavOverlay({
       return () => window.clearTimeout(timer);
     }
 
-    // Track the menu's own height: the Pages dropdown expands it, and so does
-    // rotating the device.
     const measure = () => setHeight(menu.getBoundingClientRect().height);
     measure();
     const ro = new ResizeObserver(measure);
@@ -204,8 +98,8 @@ function NavOverlay({
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  /** Stays true through the close animation, so the panel can collapse. */
   const [mounted, setMounted] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
 
   const dark = DARK_ROUTES.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
@@ -219,10 +113,34 @@ export function Navbar() {
     if (open) setMounted(true);
   }, [open]);
 
+  // Click outside to automatically close the mobile menu
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   const onClosed = useCallback(() => setMounted(false), []);
 
   return (
     <div
+      ref={navRef}
       className={`${dark ? "navbar-dark" : "navbar"} w-nav`}
       data-animation="default"
       data-collapse="medium"
@@ -238,10 +156,6 @@ export function Navbar() {
             className={`brand w-nav-brand${pathname === "/" ? " w--current" : ""}`}
             aria-label={`${site.fullName} home`}
           >
-            {/* Two variants of the supplied lockup, recomposed landscape by
-                scripts/build-brand.mjs: black wordmark on the light-background
-                routes, white wordmark on the transparent-over-dark navbar.
-                .logo is height-driven (globals.css) to fit the new aspect. */}
             <img
               src={dark ? "/brand/logo-horizontal-dark.webp" : "/brand/logo-horizontal-light.webp"}
               alt={`${site.fullName} logo`}
@@ -250,8 +164,7 @@ export function Navbar() {
             />
           </Link>
 
-          {/* Desktop menu. Webflow hides this below 991px via
-              .w-nav[data-collapse="medium"] .w-nav-menu { display: none } */}
+          {/* Desktop menu in single row */}
           <NavMenu dark={dark} />
 
           <div className="right-nav">
@@ -260,7 +173,6 @@ export function Navbar() {
               href={site.phoneHref}
             >
               <div className={`nav-button-icon-round${dark ? " primary" : ""}`}>
-                {/* The dark variant swaps in a differently-tinted phone icon. */}
                 <img
                   src={hx(
                     dark
@@ -286,10 +198,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile panel. Webflow renders the open menu inside .w-nav-overlay and
-          flags it with [data-nav-menu-open], which supplies the dropdown
-          positioning and `display: block !important`. See NavOverlay for why
-          the overlay also needs its height set. */}
       {mounted && <NavOverlay dark={dark} open={open} onClosed={onClosed} />}
     </div>
   );

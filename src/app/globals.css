@@ -2,6 +2,196 @@
    Do not hand-edit hairlux.css — it is the pixel source of truth. */
 @import "./hairlux.css";
 
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.w-nav, .navbar, .navbar-dark {
+  margin-top: 0 !important;
+  top: 0 !important;
+}
+
+/* Ensure navbar items sit on a SINGLE horizontal row without wrapping on desktop */
+@media screen and (min-width: 992px) {
+  .grid-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    column-gap: 24px !important;
+  }
+
+  .nav-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: 6px !important;
+    white-space: nowrap !important;
+    float: none !important;
+  }
+
+  .nav-link, .nav-link-dark {
+    padding: 8px 12px !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
+    font-size: 15px !important;
+  }
+}
+
+/* ============================================================================
+   Essencea Team Section — Premium Luxury Card UI
+   ============================================================================ */
+.essencea-team-section {
+  padding: 80px 0;
+  background-color: var(--color--cream, #FAF6EE);
+  position: relative;
+  overflow: hidden;
+}
+
+.essencea-team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 36px;
+}
+
+.essencea-team-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 145, 47, 0.2);
+  box-shadow: 0 16px 40px -16px rgba(20, 20, 18, 0.08);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              border-color 0.4s ease;
+}
+
+.essencea-team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 50px -12px rgba(184, 145, 47, 0.22);
+  border-color: #B8912F;
+}
+
+.essencea-team-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background-color: #141412;
+}
+
+.essencea-team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.essencea-team-card:hover .essencea-team-photo {
+  transform: scale(1.06);
+}
+
+.essencea-team-photo-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 20, 18, 0.3) 0%,
+    rgba(20, 20, 18, 0) 40%
+  );
+  pointer-events: none;
+}
+
+.essencea-team-details {
+  padding: 20px 16px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  background-color: #ffffff;
+}
+
+.essencea-team-name {
+  color: #141412;
+  margin: 0 0 8px;
+  font-family: var(--font-cormorant), serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2em;
+}
+
+.essencea-team-role-badge {
+  display: inline-block;
+  background: rgba(184, 145, 47, 0.12);
+  color: #96721E;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(184, 145, 47, 0.25);
+  margin-bottom: 6px;
+}
+
+.essencea-team-desc {
+  color: #666056;
+  font-size: 13px;
+  line-height: 1.45em;
+  margin: 4px 0 0;
+  max-width: 240px;
+}
+
+.essencea-team-cta-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+@media screen and (max-width: 1023px) {
+  .essencea-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .essencea-team-photo-wrap {
+    height: 300px;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .essencea-team-section {
+    padding: 48px 0;
+  }
+  .essencea-team-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 24px;
+  }
+  .essencea-team-photo-wrap {
+    height: 340px;
+  }
+  .essencea-team-cta-wrap {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .essencea-team-cta-wrap .hp-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 /* next/font emits a hashed family name, so the literal `Inter` in
    hairlux.css :root would never resolve. Re-point the token at it. */
 :root {
@@ -525,6 +715,24 @@ html.js [data-reveal].is-visible {
 }
 
 /* ---- team --------------------------------------------------------------- */
+.hp-hero-hours-item {
+  display: inline-flex;
+  align-items: flex-start;
+  grid-column-gap: 8px;
+}
+.hp-hero-clock-icon {
+  margin-top: 3px;
+  color: var(--hp-gold);
+  flex-shrink: 0;
+}
+.hp-hero-hours-list {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2px;
+  font-size: 13.5px;
+  line-height: 1.3em;
+}
+
 .hp-team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -533,53 +741,59 @@ html.js [data-reveal].is-visible {
 }
 .hp-team-card {
   position: relative;
-  aspect-ratio: 3 / 2.75;
+  display: flex;
+  flex-direction: column;
   border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--color--white);
+  border: 1px solid rgba(29, 38, 27, 0.08);
+  box-shadow: var(--hp-card-shadow);
+  transition: transform 0.35s ease-in-out, box-shadow 0.35s ease-in-out;
+}
+.hp-team-card:hover,
+.hp-team-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--hp-card-shadow-hover);
+}
+.hp-team-card-media {
+  position: relative;
+  width: 100%;
+  height: 300px;
   overflow: hidden;
   background-color: var(--color--gray-3);
 }
-.hp-team-card img {
+.hp-team-card-media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-.hp-team-card:hover img,
-.hp-team-card:focus-visible img {
-  transform: scale(1.04);
-}
-.hp-team-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(16, 22, 14, 0.88) 0%,
-    rgba(16, 22, 14, 0.32) 34%,
-    rgba(16, 22, 14, 0) 55%
-  );
+.hp-team-card:hover .hp-team-card-media img,
+.hp-team-card:focus-visible .hp-team-card-media img {
+  transform: scale(1.05);
 }
 .hp-team-info {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  right: 20px;
-  bottom: 18px;
-  left: 20px;
+  padding: 16px 12px;
+  text-align: center;
+  background-color: var(--color--white);
 }
 .hp-team-name {
-  color: var(--color--white);
+  color: var(--hp-ink);
   margin: 0 0 4px;
-  font-size: 20px;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.25em;
 }
 .hp-team-role {
-  color: var(--hp-gold-soft);
+  color: var(--hp-gold-deep);
   font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -843,22 +1057,60 @@ html.js [data-reveal].is-visible {
     height: 38px;
   }
   .hp-section {
-    padding-top: 48px;
-    padding-bottom: 48px;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
   .hp-head {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
+  }
+  .hp-hero {
+    min-height: auto;
+    margin-top: -70px;
+    padding-bottom: 16px;
+  }
+  .hp-hero-bg {
+    object-position: center 20%;
+  }
+  .hp-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 22, 14, 0.9) 0%,
+      rgba(16, 22, 14, 0.78) 50%,
+      rgba(16, 22, 14, 0.94) 100%
+    );
   }
   .hp-hero-inner {
-    padding-top: 160px;
-    padding-bottom: 64px;
+    padding-top: 105px;
+    padding-bottom: 24px;
+  }
+  .hp-hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+  }
+  .hp-hero-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.15em;
+    margin-bottom: 10px;
   }
   .hp-hero-sub {
-    font-size: 16.5px;
+    font-size: 14px;
+    line-height: 1.48em;
+    margin-bottom: 14px;
+  }
+  .hp-hero-ctas {
+    grid-column-gap: 8px;
+    grid-row-gap: 8px;
+    margin-bottom: 16px;
+  }
+  .hp-hero-meta {
+    font-size: 13px;
+    grid-column-gap: 14px;
+    grid-row-gap: 8px;
   }
   .hp-btn {
-    padding: 14px 24px;
-    font-size: 15px;
+    padding: 11px 18px;
+    font-size: 13.5px;
   }
   .hp-work-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -866,7 +1118,46 @@ html.js [data-reveal].is-visible {
     grid-row-gap: 12px;
   }
   .hp-form-card {
-    padding: 24px 18px;
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .hp-form-card-title {
+    font-size: 16.5px;
+    margin-bottom: 2px;
+  }
+  .hp-form-card-sub {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .hp-form-card .w-form-label {
+    font-size: 11px;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+  }
+  .hp-form-card .form-input,
+  .hp-form-card .form-select {
+    height: 36px;
+    font-size: 13px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+  }
+  .hp-form-card .form-input.form-textarea {
+    min-height: 48px;
+    height: 48px;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .hp-form-card button[type="submit"] {
+    padding: 10px 16px;
+    font-size: 13.5px;
+    margin-top: 4px;
+    border-radius: 8px;
+  }
+  .hp-form-card p.text-small {
+    font-size: 11px !important;
+    margin-top: 8px !important;
+    line-height: 1.35em;
   }
   .hp-form-pair {
     grid-template-columns: 1fr;
@@ -880,7 +1171,7 @@ html.js [data-reveal].is-visible {
   }
 }
 
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 767px) {
   .hp-hero-ctas .hp-btn {
     width: 100%;
   }
@@ -889,19 +1180,27 @@ html.js [data-reveal].is-visible {
     align-items: flex-start;
   }
   .hp-team-grid {
-    grid-column-gap: 14px;
-    grid-row-gap: 14px;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-column-gap: 14px !important;
+    grid-row-gap: 16px !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .hp-team-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
   }
   .hp-team-info {
-    right: 14px;
-    bottom: 12px;
-    left: 14px;
+    padding: 12px 8px;
   }
   .hp-team-name {
     font-size: 16px;
   }
   .hp-team-role {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 }
 
