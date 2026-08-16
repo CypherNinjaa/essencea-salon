@@ -168,24 +168,57 @@ export const testimonials = [
 
 export const team = [
   {
-    image: "674571d92268108f6ef066f9_team-image-01.avif",
-    name: "Nisha Verma",
-    position: "Colour Specialist",
+    image: "/team/rohit.jpg",
+    name: "Rohit Kumar",
+    position: "Hairdresser & Hairstylist",
   },
   {
-    image: "67457205376a661af527f5c8_team-image-02.avif",
-    name: "Arjun Singh",
-    position: "Men's Grooming Expert",
+    image: "/team/kavya.jpg",
+    name: "Kavya",
+    position: "Hair, Skin & Makeup",
   },
   {
-    image: "6745722973dd01e744647889_team-image-03.avif",
-    name: "Meera Joshi",
-    position: "Bridal & Makeup Artist",
+    image: "/team/krity.jpg",
+    name: "Krity",
+    position: "Nail Artist",
   },
   {
-    image: "6745727cae6feead9e89fd37_team-image-04.avif",
-    name: "Kavita Rao",
-    position: "Skin & Spa Therapist",
+    image: "/team/nidhi.jpg",
+    name: "Nidhi",
+    position: "Makeup Artist & Beautician",
+  },
+];
+
+/**
+ * The three service families shown on the home page. Cards link through to
+ * /services for the full menu. Hair reuses a gallery frame; skin and
+ * makeup & nails are genuine Essencea detail shots cropped from the staff
+ * portraits by scripts/build-brand.mjs.
+ */
+export const homeServices = [
+  {
+    src: "/hx/6749adc1068456d5753373fb_gallery-image-08.avif",
+    icon: "scissors" as const,
+    title: "Hair",
+    description:
+      "Precision cuts, global colour, balayage and keratin — shaped around your face and routine.",
+    items: ["Haircuts & styling", "Colour & highlights", "Keratin & spa"],
+  },
+  {
+    src: "/home/service-skin.jpg",
+    icon: "sparkles" as const,
+    title: "Skin",
+    description:
+      "Facials, clean-ups, de-tan and waxing with professional, skin-first products.",
+    items: ["Facials & clean-ups", "De-tan & polishing", "Waxing & threading"],
+  },
+  {
+    src: "/home/service-makeup-nails.jpg",
+    icon: "palette" as const,
+    title: "Makeup & Nails",
+    description:
+      "Bridal and party makeup, gel nails, extensions and nail art that lasts.",
+    items: ["Bridal & party makeup", "Gel nails & extensions", "Nail art"],
   },
 ];
 

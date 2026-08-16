@@ -21,9 +21,10 @@ import { site } from "@/data/site";
 /**
  * Bookable start times.
  *
- * Derived by hand from `site.hours` — every day is currently 10 AM – 8 PM, so a
- * single list covers the week. Half-hourly, stopping at 19:30 so the last slot
- * still fits inside opening hours. If the salon ever runs different hours per
+ * Derived by hand from `site.hours` — weekdays run 10:00 AM – 8:30 PM and
+ * weekends 9:00 AM – 9:00 PM, so a single 10:00-start list stays inside
+ * opening hours every day. Half-hourly, stopping at 19:30 so the last slot
+ * still fits inside closing time. If the salon ever runs different hours per
  * day this needs to become a function of the selected date.
  */
 const TIME_SLOTS = (() => {

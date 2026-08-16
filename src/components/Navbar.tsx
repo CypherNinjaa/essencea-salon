@@ -238,12 +238,12 @@ export function Navbar() {
             className={`brand w-nav-brand${pathname === "/" ? " w--current" : ""}`}
             aria-label={`${site.fullName} home`}
           >
-            {/* Two variants, mirroring the reference's hairlux.svg /
-                hairlux-dark.svg pair: dark ink on the light-background routes,
-                white on the transparent-over-dark-hero navbar. Built by
-                scripts/build-logo.mjs from assets/essencea-mark.png. */}
+            {/* Two variants of the supplied lockup, recomposed landscape by
+                scripts/build-brand.mjs: black wordmark on the light-background
+                routes, white wordmark on the transparent-over-dark navbar.
+                .logo is height-driven (globals.css) to fit the new aspect. */}
             <img
-              src={dark ? "/essencea-logo-dark.png" : "/essencea-logo-light.png"}
+              src={dark ? "/brand/logo-horizontal-dark.webp" : "/brand/logo-horizontal-light.webp"}
               alt={`${site.fullName} logo`}
               className="logo"
               style={{ objectFit: "contain", objectPosition: "left center" }}
