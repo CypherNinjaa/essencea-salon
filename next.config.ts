@@ -1,7 +1,24 @@
 import type { NextConfig } from "next";
 
-/* All imagery is served locally from public/hx, so no remote image hosts are
-   needed. remotePatterns is deliberately empty. */
-const nextConfig: NextConfig = {};
+const isGithubActions =
+  process.env.GITHUB_ACTIONS === "true" ||
+  process.env.DEPLOY_TARGET === "gh-pages";
+
+// When building for GitHub Pages, use the repository subpath unless a custom domain is configured.
+const basePath = isGithubActions
+  ? "/essencea-salon"
+  : (process.env.NEXT_PUBLIC_BASE_PATH || "");
+
+const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath: basePath,
+  images: {
+    unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+};
 
 export default nextConfig;

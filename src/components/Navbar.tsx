@@ -157,7 +157,7 @@ export function Navbar() {
             aria-label={`${site.fullName} home`}
           >
             <img
-              src={dark ? "/brand/logo-horizontal-dark.webp" : "/brand/logo-horizontal-light.webp"}
+              src={hx(dark ? "/brand/logo-horizontal-dark.webp" : "/brand/logo-horizontal-light.webp")}
               alt={`${site.fullName} logo`}
               className="logo"
               style={{ objectFit: "contain", objectPosition: "left center" }}

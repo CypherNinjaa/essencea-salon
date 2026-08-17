@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { teamMembers } from "@/data/team";
-import { site } from "@/data/site";
+import { hx, site } from "@/data/site";
 
 interface TeamGridProps {
   title?: string;
@@ -29,7 +29,7 @@ export function TeamGrid({
               <div className="essencea-team-card" key={member.name}>
                 <div className="essencea-team-photo-wrap">
                   <img
-                    src={member.image}
+                    src={hx(member.image)}
                     alt={`${member.name} - ${member.position} at ${site.fullName}`}
                     className="essencea-team-photo"
                   />

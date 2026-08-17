@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/icons";
-import { navLinks, site } from "@/data/site";
+import { hx, navLinks, site } from "@/data/site";
 
 /**
  * Slim footer: one band with logo / page links / socials, then a copyright
@@ -22,7 +22,7 @@ export function Footer() {
           <Link href="/" aria-label={`${site.fullName} home`}>
             {/* Footer is always dark, so always the white-wordmark variant. */}
             <img
-              src="/brand/logo-horizontal-light.webp"
+              src={hx("/brand/logo-horizontal-light.webp")}
               alt={`${site.fullName} logo`}
               className="hp-footer-logo"
             />

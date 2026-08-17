@@ -18,11 +18,21 @@ export const site = {
   },
 } as const;
 
-/** Asset base for the extracted Hairlux media in /public/hx. Safe for local absolute paths. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export const asset = (path: string) => {
+  if (!path) return "";
+  if (path.startsWith("http")) return path;
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return `${basePath}${clean}`;
+};
+
+/** Asset base for the extracted Hairlux media in /public/hx. Safe for local absolute paths and GitHub Pages. */
 export const hx = (file: string) => {
   if (!file) return "";
-  if (file.startsWith("/") || file.startsWith("http")) return file;
-  return `/hx/${file}`;
+  if (file.startsWith("http")) return file;
+  if (file.startsWith("/")) return asset(file);
+  return asset(`/hx/${file}`);
 };
 
 /**
