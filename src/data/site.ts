@@ -18,8 +18,12 @@ export const site = {
   },
 } as const;
 
-/** Asset base for the extracted Hairlux media in /public/hx. */
-export const hx = (file: string) => `/hx/${file}`;
+/** Asset base for the extracted Hairlux media in /public/hx. Safe for local absolute paths. */
+export const hx = (file: string) => {
+  if (!file) return "";
+  if (file.startsWith("/") || file.startsWith("http")) return file;
+  return `/hx/${file}`;
+};
 
 /**
  * Real Essencea locations. The reference template shows three branches in a

@@ -1,18 +1,63 @@
 /**
  * Gallery tiles and tab groupings for /gallery.
- *
- * `file` is the AVIF the grid renders; `full` is the full-resolution twin the
- * lightbox opens. The reference ships both — its own lightbox JSON payload
- * points every tile at the `.jpg` while the grid shows the `.avif`.
  */
 export type GalleryImage = {
   file: string;
   full: string;
-  /** Describes the treatment pictured, for screen readers and the lightbox. */
   alt: string;
 };
 
-const images = {
+export const images = {
+  bridal1: {
+    file: "/services/bridal-airbrush-1.jpg",
+    full: "/services/bridal-airbrush-1.jpg",
+    alt: "HD Airbrush bridal makeup look at Essencea Salon Patna",
+  },
+  bridal2: {
+    file: "/services/bridal-airbrush-2.jpg",
+    full: "/services/bridal-airbrush-2.jpg",
+    alt: "Airbrush bridal glam makeover with radiant complexion",
+  },
+  bridal3: {
+    file: "/services/bridal-airbrush-3.jpg",
+    full: "/services/bridal-airbrush-3.jpg",
+    alt: "Festive engagement & sangeet airbrush makeup detail",
+  },
+  bridal4: {
+    file: "/services/bridal-airbrush-4.jpg",
+    full: "/services/bridal-airbrush-4.jpg",
+    alt: "Bridal airbrush makeup transformation with traditional jewelry",
+  },
+  updo1: {
+    file: "/services/hair-updo-1.jpg",
+    full: "/services/hair-updo-1.jpg",
+    alt: "Half-up soft curls hair styling for festive occasion at Essencea Patna",
+  },
+  updo2: {
+    file: "/services/hair-updo-2.jpg",
+    full: "/services/hair-updo-2.jpg",
+    alt: "Bridal hair up-do styling with voluminous curls and back draping",
+  },
+  updo3: {
+    file: "/services/hair-updo-3.jpg",
+    full: "/services/hair-updo-3.jpg",
+    alt: "Half-up hairstyle accessorized with baby's breath flowers",
+  },
+  updo4: {
+    file: "/services/hair-updo-4.jpg",
+    full: "/services/hair-updo-4.jpg",
+    alt: "Elegant braided updo bun decorated with white floral gajra",
+  },
+  nail1: {
+    file: "/services/nail-art-1.jpg",
+    full: "/services/nail-art-1.jpg",
+    alt: "Custom gel nail art extensions at Essencea Salon Patna",
+  },
+  nail2: {
+    file: "/services/nail-art-2.jpg",
+    full: "/services/nail-art-2.jpg",
+    alt: "Intricate metallic & stone studded nail art design",
+  },
   foils: {
     file: "6749adc1068456d5753373fb_gallery-image-08.avif",
     full: "6749adc1068456d5753373fb_gallery-image-08.jpg",
@@ -46,10 +91,10 @@ const images = {
 } satisfies Record<string, GalleryImage>;
 
 export type GalleryTab = {
-  /** Stable key; also used for the reference's `data-w-tab` attribute. */
   slug: string;
   dataWTab: string;
   label: string;
+  count: number;
   images: GalleryImage[];
 };
 
@@ -57,9 +102,20 @@ export const galleryTabs: GalleryTab[] = [
   {
     slug: "all",
     dataWTab: "Tab 1",
-    label: "All gallery",
+    label: "All Gallery",
+    count: 16,
     images: [
+      images.bridal1,
+      images.updo1,
+      images.nail1,
+      images.bridal2,
+      images.updo2,
+      images.nail2,
+      images.bridal3,
+      images.updo3,
       images.foils,
+      images.bridal4,
+      images.updo4,
       images.blowDry,
       images.combOut,
       images.lightener,
@@ -68,21 +124,45 @@ export const galleryTabs: GalleryTab[] = [
     ],
   },
   {
-    slug: "coloring",
+    slug: "bridal",
     dataWTab: "Tab 2",
-    label: "Hair coloring",
+    label: "Airbrush Bridal",
+    count: 4,
+    images: [images.bridal1, images.bridal2, images.bridal3, images.bridal4],
+  },
+  {
+    slug: "updo",
+    dataWTab: "Tab 3",
+    label: "Hair Up-Do",
+    count: 4,
+    images: [images.updo1, images.updo2, images.updo3, images.updo4],
+  },
+  {
+    slug: "nails",
+    dataWTab: "Tab 4",
+    label: "Nail Art",
+    count: 2,
+    images: [images.nail1, images.nail2],
+  },
+  {
+    slug: "coloring",
+    dataWTab: "Tab 5",
+    label: "Hair Coloring",
+    count: 2,
     images: [images.lightener, images.foils],
   },
   {
     slug: "styling",
-    dataWTab: "Tab 3",
-    label: "Hair styling",
-    images: [images.blowDry, images.combOut],
+    dataWTab: "Tab 6",
+    label: "Hair Styling",
+    count: 4,
+    images: [images.updo1, images.updo3, images.blowDry, images.combOut],
   },
   {
     slug: "treatments",
-    dataWTab: "Tab 4",
-    label: "Hair treatments",
+    dataWTab: "Tab 7",
+    label: "Treatments",
+    count: 2,
     images: [images.wash, images.processing],
   },
 ];

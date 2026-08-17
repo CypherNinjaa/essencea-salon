@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/icons";
 import { navLinks, site } from "@/data/site";
 
 /**
@@ -11,6 +11,7 @@ const socialLinks = [
   { label: "WhatsApp", href: site.whatsapp, icon: WhatsAppIcon },
   { label: "Instagram", href: site.social.instagram, icon: InstagramIcon },
   { label: "Facebook", href: site.social.facebook, icon: FacebookIcon },
+  { label: "YouTube", href: site.social.youtube, icon: YouTubeIcon },
 ];
 
 export function Footer() {

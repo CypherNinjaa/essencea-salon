@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GetCountries } from "react-country-state-city";
 import { homeServices } from "@/data/home";
+import { serviceCategories } from "@/data/services";
 import { site } from "@/data/site";
 
 type Fields = {
@@ -218,8 +219,8 @@ export function HomeContactForm() {
           </label>
           <select {...fieldProps("service")} className="form-select dark-input w-select">
             <option value="">Choose a service</option>
-            {homeServices.map((service) => (
-              <option key={service.title} value={service.title}>
+            {serviceCategories.map((service) => (
+              <option key={service.slug} value={service.title}>
                 {service.title}
               </option>
             ))}

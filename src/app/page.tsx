@@ -12,7 +12,9 @@ import {
   ScissorsIcon,
   SparklesIcon,
   WhatsAppIcon,
+  YouTubeIcon,
 } from "@/components/icons";
+import { ServiceCardCarousel } from "@/components/ServiceCardCarousel";
 import { HomeContactForm } from "@/components/sections/HomeContactForm";
 import { HomeWorkGrid } from "@/components/sections/HomeWorkGrid";
 import { TeamGrid } from "@/components/sections/TeamGrid";
@@ -35,6 +37,7 @@ const socialLinks = [
   { label: "WhatsApp", href: site.whatsapp, icon: WhatsAppIcon },
   { label: "Instagram", href: site.social.instagram, icon: InstagramIcon },
   { label: "Facebook", href: site.social.facebook, icon: FacebookIcon },
+  { label: "YouTube", href: site.social.youtube, icon: YouTubeIcon },
 ];
 
 export default function Home() {
@@ -107,28 +110,35 @@ export default function Home() {
       <section className="hp-section" id="services">
         <div className="container w-container">
           <Reveal className="hp-head hp-head--center" direction="up">
-            <span className="hp-eyebrow">What we do</span>
-            <h2 className="hp-title">Three crafts, one salon</h2>
+            <span className="hp-eyebrow">Signature Services</span>
+            <h2 className="hp-title hp-title-single-row">Complete Beauty, Hair &amp; Bridal Care</h2>
             <p className="hp-sub">
-              Every service is done by a specialist — not a generalist — so the
-              work holds up long after you leave.
+              From precision styling and skin treatments to luxury nail art and bridal makeovers — every service is performed by dedicated specialists.
             </p>
           </Reveal>
           <div className="hp-services-grid">
             {homeServices.map((service, i) => (
               <Reveal key={service.title} direction="up" delay={i * 100}>
-                <Link href="/services" className="hp-service-card">
+                <div className="hp-service-card" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
                   <div className="hp-service-media">
-                    <img
-                      src={service.src}
-                      alt={`${service.title} at ${site.fullName}`}
-                      loading="lazy"
-                    />
+                    {service.images && service.images.length > 1 ? (
+                      <ServiceCardCarousel
+                        images={service.images}
+                        title={service.title}
+                        height={220}
+                      />
+                    ) : (
+                      <img
+                        src={service.src}
+                        alt={`${service.title} at ${site.fullName}`}
+                        loading="lazy"
+                      />
+                    )}
                     <span className="hp-service-icon">
                       {serviceIcons[service.icon]}
                     </span>
                   </div>
-                  <div className="hp-service-body">
+                  <div className="hp-service-body" style={{ display: "flex", flexDirection: "column", flex: 1 }}>
                     <h3 className="hp-service-title">{service.title}</h3>
                     <p className="hp-service-desc">{service.description}</p>
                     <ul className="hp-service-items">
@@ -136,14 +146,24 @@ export default function Home() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    <span className="hp-service-link">
+                    <Link href="/services" className="hp-service-link" style={{ marginTop: "auto", paddingTop: "12px" }}>
                       Explore services
                       <ArrowRightIcon size={16} />
-                    </span>
+                    </Link>
                   </div>
-                </Link>
+                </div>
               </Reveal>
             ))}
+          </div>
+
+          <div style={{ marginTop: "44px", textAlign: "center" }}>
+            <Link
+              href="/services"
+              className="hp-btn hp-btn--gold"
+              style={{ padding: "14px 32px", fontSize: "15px", fontWeight: 600 }}
+            >
+              Explore All Services &amp; Packages →
+            </Link>
           </div>
         </div>
       </section>

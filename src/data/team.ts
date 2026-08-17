@@ -1,5 +1,6 @@
 /**
  * Real team data provided by the client for Essencea Unisex Salon.
+ * Ordered: 1. Arpit (Operations Head), 2-4. 3 Ladies (Kavya, Krity, Nidhi), 5-6. 2 Gentlemen (Rohit, Udit).
  * Used globally across Home, About, and any team components.
  */
 export type TeamMember = {
@@ -11,10 +12,10 @@ export type TeamMember = {
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Rohit Kumar",
-    position: "Hairdresser & Hairstylist",
-    image: "/team/rohit.jpg",
-    description: "Expert in precision haircuts, global coloring, balayage, and hair transformation treatments.",
+    name: "Arpit Ranjan",
+    position: "Business Manager & Operations Head",
+    image: "/team/arpit_Ranjan.png",
+    description: "Overseeing salon operations, client experience, team management, and business growth at Essencea Patna.",
   },
   {
     name: "Kavya",
@@ -33,5 +34,17 @@ export const teamMembers: TeamMember[] = [
     position: "Makeup Artist & Beautician",
     image: "/team/nidhi.jpg",
     description: "Experienced beauty specialist focusing on event makeup, skincare cleanups, and threading.",
+  },
+  {
+    name: "Rohit Kumar",
+    position: "Hairdresser & Hairstylist",
+    image: "/team/rohit.jpg",
+    description: "Expert in precision haircuts, global coloring, balayage, and hair transformation treatments.",
+  },
+  {
+    name: "Udit",
+    position: "Mens Hair",
+    image: "/team/udit.jpeg",
+    description: "Expert in modern men's haircuts, beard sculpting, fades, hair treatments, and men's grooming.",
   },
 ];

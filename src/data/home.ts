@@ -168,9 +168,9 @@ export const testimonials = [
 
 export const team = [
   {
-    image: "/team/rohit.jpg",
-    name: "Rohit Kumar",
-    position: "Hairdresser & Hairstylist",
+    image: "/team/arpit_Ranjan.png",
+    name: "Arpit Ranjan",
+    position: "Business Manager & Operations Head",
   },
   {
     image: "/team/kavya.jpg",
@@ -187,6 +187,16 @@ export const team = [
     name: "Nidhi",
     position: "Makeup Artist & Beautician",
   },
+  {
+    image: "/team/rohit.jpg",
+    name: "Rohit Kumar",
+    position: "Hairdresser & Hairstylist",
+  },
+  {
+    image: "/team/udit.jpeg",
+    name: "Udit",
+    position: "Mens Hair",
+  },
 ];
 
 /**
@@ -197,28 +207,40 @@ export const team = [
  */
 export const homeServices = [
   {
-    src: "/hx/6749adc1068456d5753373fb_gallery-image-08.avif",
+    src: "/services/hair-updo-1.jpg",
+    images: [
+      "/services/hair-updo-1.jpg",
+      "/services/hair-updo-2.jpg",
+      "/services/hair-updo-3.jpg",
+      "/services/hair-updo-4.jpg",
+    ],
     icon: "scissors" as const,
-    title: "Hair",
+    title: "Hair Up-Do & Styling",
     description:
-      "Precision cuts, global colour, balayage and keratin — shaped around your face and routine.",
-    items: ["Haircuts & styling", "Colour & highlights", "Keratin & spa"],
+      "Signature half-up curls, floral braided updos, festive buns with gajra, and bridal updo styling.",
+    items: ["Signature curls & waves", "Braided floral buns", "Festive up-do styling"],
   },
   {
-    src: "/home/service-skin.jpg",
-    icon: "sparkles" as const,
-    title: "Skin",
+    src: "/hx/6746c8023ce467ab05ceb4f0_service-image-04.avif",
+    icon: "scissors" as const,
+    title: "Hair Cuts, Styling & Treatments",
     description:
-      "Facials, clean-ups, de-tan and waxing with professional, skin-first products.",
-    items: ["Facials & clean-ups", "De-tan & polishing", "Waxing & threading"],
+      "Precision haircuts, global hair color, balayage, keratin smoothing, and scalp repair treatments.",
+    items: ["Precision haircuts", "Color & balayage", "Keratin & hair spa"],
   },
   {
-    src: "/home/service-makeup-nails.jpg",
+    src: "/services/bridal-airbrush-1.jpg",
+    images: [
+      "/services/bridal-airbrush-1.jpg",
+      "/services/bridal-airbrush-2.jpg",
+      "/services/bridal-airbrush-3.jpg",
+      "/services/bridal-airbrush-4.jpg",
+    ],
     icon: "palette" as const,
-    title: "Makeup & Nails",
+    title: "Airbrush Bridal & Makeup",
     description:
-      "Bridal and party makeup, gel nails, extensions and nail art that lasts.",
-    items: ["Bridal & party makeup", "Gel nails & extensions", "Nail art"],
+      "HD & Airbrush bridal makeup, party glam, gel nails, extensions and customized wedding packages.",
+    items: ["Airbrush bridal makeup", "Pre-bridal packages", "Gel nails & nail art"],
   },
 ];
 

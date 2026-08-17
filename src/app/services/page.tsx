@@ -1,14 +1,74 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { ServiceCardCarousel } from "@/components/ServiceCardCarousel";
 import { serviceCategories } from "@/data/services";
 import { hx, site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: `Services — Hair, Skin, Spa & Bridal | ${site.fullName}`,
+  title: `Services — Hair, Up-Do, Airbrush Bridal, Nail Art, Skin & Spa | ${site.fullName}`,
   description:
-    "Explore Essencea Unisex Salon in Patna: hair cuts and coloring, skin facials, body spa, bridal makeup, men's grooming, nail art and waxing.",
+    "Explore Essencea Unisex Salon in Patna: hair up-do & festive styling, HD airbrush bridal makeup, custom gel nail art & extensions, hair cuts and coloring, skin facials, body spa, men's grooming.",
 };
+
+const hairUpDoShowcase = [
+  {
+    image: "/services/hair-updo-1.jpg",
+    title: "Half-Up Curls & Waves",
+    subtitle: "Festive lehenga hair styling with voluminous cascade curls",
+  },
+  {
+    image: "/services/hair-updo-2.jpg",
+    title: "Bridal Back View Up-Do",
+    subtitle: "Ornate crown weave with cascading soft curls",
+  },
+  {
+    image: "/services/hair-updo-3.jpg",
+    title: "Baby's Breath Floral Up-Do",
+    subtitle: "Romantic half-up hairstyle with natural white blossoms",
+  },
+  {
+    image: "/services/hair-updo-4.jpg",
+    title: "Braided Bun with Gajra",
+    subtitle: "Traditional bridal high bun with fresh jasmine floral wreath",
+  },
+];
+
+const airbrushBridalShowcase = [
+  {
+    image: "/services/bridal-airbrush-1.jpg",
+    title: "Airbrush Bridal Glam",
+    subtitle: "Flawless HD airbrush makeup with radiant finish",
+  },
+  {
+    image: "/services/bridal-airbrush-2.jpg",
+    title: "Bridal Glow Makeover",
+    subtitle: "Customized bridal complexion sculpting & lip art",
+  },
+  {
+    image: "/services/bridal-airbrush-3.jpg",
+    title: "Engagement & Sangeet Glam",
+    subtitle: "Soft glam airbrush makeup for pre-wedding rituals",
+  },
+  {
+    image: "/services/bridal-airbrush-4.jpg",
+    title: "Traditional Bridal Look",
+    subtitle: "Complete bridal hair, airbrush makeup & dupatta draping",
+  },
+];
+
+const nailArtShowcase = [
+  {
+    image: "/services/nail-art-1.jpg",
+    title: "Custom Gel Extensions & Art",
+    subtitle: "Hand-painted gel extensions with crystal & metallic accents",
+  },
+  {
+    image: "/services/nail-art-2.jpg",
+    title: "Bridal Metallic & Stone Art",
+    subtitle: "Luxury chrome overlay & stone embellishment for special occasions",
+  },
+];
 
 export default function ServicesPage() {
   return (
@@ -27,11 +87,21 @@ export default function ServicesPage() {
           <div className="w-layout-grid grid-service-two">
             {serviceCategories.map((service) => (
               <div key={service.slug} className="service-bg-item flex w-inline-block">
-                <img
-                  src={hx(service.image)}
-                  alt={service.title}
-                  className="service-bg-image"
-                />
+                <div className="service-bg-media-frame">
+                  {service.images && service.images.length > 1 ? (
+                    <ServiceCardCarousel
+                      images={service.images}
+                      title={service.title}
+                      height={260}
+                    />
+                  ) : (
+                    <img
+                      src={service.image.startsWith("/") ? service.image : hx(service.image)}
+                      alt={service.title}
+                      className="service-bg-image"
+                    />
+                  )}
+                </div>
                 <div className="service-bg-info">
                   <h2 className="service-bg-title">{service.title}</h2>
                   <p className="service-two-description">
@@ -52,12 +122,172 @@ export default function ServicesPage() {
         </div>
       </Reveal>
 
+      {/* Real Work Showcase: Airbrush Bridal, Hair Up-Do & Nail Art Portfolio */}
+      <section className="section-spacing" style={{ backgroundColor: "#FAF6EE" }}>
+        <div className="container w-container">
+          <Reveal className="hp-head hp-head--center" direction="up">
+            <span className="hp-eyebrow">Real Client Transformations</span>
+            <h2 className="hp-title">Our Signature Client Work</h2>
+            <p className="hp-sub">
+              Explore real bridal makeovers, festive hair updos, and custom gel nail art created by our specialists at Essencea Patna.
+            </p>
+          </Reveal>
+
+          {/* Airbrush Bridal Showcase */}
+          <div style={{ marginTop: "36px" }}>
+            <h3 style={{ fontSize: "22px", color: "#141412", marginBottom: "16px", fontWeight: 600 }}>
+              Airbrush Bridal Makeup
+            </h3>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: "20px",
+              }}
+            >
+              {airbrushBridalShowcase.map((item, idx) => (
+                <Reveal key={item.title} direction="up" delay={idx * 80}>
+                  <div
+                    style={{
+                      backgroundColor: "#ffffff",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      border: "1px solid rgba(184, 145, 47, 0.2)",
+                      boxShadow: "0 10px 24px -10px rgba(0, 0, 0, 0.08)",
+                    }}
+                  >
+                    <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center 20%",
+                        }}
+                      />
+                    </div>
+                    <div style={{ padding: "16px", textAlign: "center" }}>
+                      <h4 style={{ margin: "0 0 4px", fontSize: "16.5px", color: "#141412", fontWeight: 600 }}>
+                        {item.title}
+                      </h4>
+                      <p style={{ margin: 0, fontSize: "12.5px", color: "#96721E", fontWeight: 500 }}>
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          {/* Nail Art Showcase */}
+          <div style={{ marginTop: "48px" }}>
+            <h3 style={{ fontSize: "22px", color: "#141412", marginBottom: "16px", fontWeight: 600 }}>
+              Custom Gel Nail Art &amp; Extensions
+            </h3>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                gap: "20px",
+              }}
+            >
+              {nailArtShowcase.map((item, idx) => (
+                <Reveal key={item.title} direction="up" delay={idx * 80}>
+                  <div
+                    style={{
+                      backgroundColor: "#ffffff",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      border: "1px solid rgba(184, 145, 47, 0.2)",
+                      boxShadow: "0 10px 24px -10px rgba(0, 0, 0, 0.08)",
+                    }}
+                  >
+                    <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center 30%",
+                        }}
+                      />
+                    </div>
+                    <div style={{ padding: "16px", textAlign: "center" }}>
+                      <h4 style={{ margin: "0 0 4px", fontSize: "16.5px", color: "#141412", fontWeight: 600 }}>
+                        {item.title}
+                      </h4>
+                      <p style={{ margin: 0, fontSize: "12.5px", color: "#96721E", fontWeight: 500 }}>
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          {/* Hair Up-Do Showcase */}
+          <div style={{ marginTop: "48px" }}>
+            <h3 style={{ fontSize: "22px", color: "#141412", marginBottom: "16px", fontWeight: 600 }}>
+              Hair Up-Do &amp; Festive Styling
+            </h3>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                gap: "20px",
+              }}
+            >
+              {hairUpDoShowcase.map((item, idx) => (
+                <Reveal key={item.title} direction="up" delay={idx * 80}>
+                  <div
+                    style={{
+                      backgroundColor: "#ffffff",
+                      borderRadius: "16px",
+                      overflow: "hidden",
+                      border: "1px solid rgba(184, 145, 47, 0.2)",
+                      boxShadow: "0 10px 24px -10px rgba(0, 0, 0, 0.08)",
+                    }}
+                  >
+                    <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center 20%",
+                        }}
+                      />
+                    </div>
+                    <div style={{ padding: "16px", textAlign: "center" }}>
+                      <h4 style={{ margin: "0 0 4px", fontSize: "16.5px", color: "#141412", fontWeight: 600 }}>
+                        {item.title}
+                      </h4>
+                      <p style={{ margin: 0, fontSize: "12.5px", color: "#96721E", fontWeight: 500 }}>
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Detailed Treatments List Section */}
       <section className="section-spacing hp-section--tint">
         <div className="container w-container">
           <Reveal className="hp-head hp-head--center" direction="up">
             <span className="hp-eyebrow">Complete Service Menu</span>
-            <h2 className="hp-title">Treatments & Packages</h2>
+            <h2 className="hp-title">Treatments &amp; Packages</h2>
             <p className="hp-sub">
               Personalized care delivered by trained specialists at Dak Bungalow Road, Patna.
             </p>

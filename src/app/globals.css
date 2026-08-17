@@ -52,7 +52,7 @@ html, body {
 
 .essencea-team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: stretch;
   margin-top: 36px;
@@ -369,7 +369,7 @@ html.js [data-reveal].is-visible {
 }
 
 .hp-head {
-  max-width: 620px;
+  max-width: 880px;
   margin-bottom: 24px;
 }
 .hp-head--center {
@@ -407,8 +407,8 @@ html.js [data-reveal].is-visible {
   color: var(--hp-ink);
   margin-top: 0;
   margin-bottom: 14px;
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  line-height: 1.18em;
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  line-height: 1.2em;
 }
 .hp-section--dark .hp-title {
   color: var(--color--white);
@@ -416,10 +416,19 @@ html.js [data-reveal].is-visible {
 .hp-sub {
   color: var(--color--gray-1);
   font-size: 17px;
-  margin: 0;
+  line-height: 1.55em;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .hp-section--dark .hp-sub {
   color: var(--color--gray-2);
+}
+
+@media screen and (min-width: 1024px) {
+  .hp-title-single-row {
+    white-space: nowrap;
+  }
 }
 
 /* ---- buttons ------------------------------------------------------------ */
@@ -1230,5 +1239,356 @@ html.js [data-reveal].is-visible {
   .marquee-track,
   .team-marquee-track {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Service Cards — Equal Height & Uniform Media Frame
+   ============================================================================ */
+.grid-service-two {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-column-gap: 26px;
+  grid-row-gap: 26px;
+  align-items: stretch;
+}
+
+.service-bg-item {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  background-color: var(--color--white);
+  border-radius: var(--border-radius--md, 20px);
+  padding: 24px !important;
+  border: 1px solid rgba(29, 38, 27, 0.08);
+  box-shadow: var(--hp-card-shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  text-decoration: none;
+}
+
+.service-bg-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--hp-card-shadow-hover);
+}
+
+.service-bg-media-frame {
+  width: 100%;
+  height: 260px;
+  border-radius: var(--border-radius--md, 16px);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 20px;
+  background-color: var(--color--gray-3, #f5f5f5);
+}
+
+.service-bg-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: var(--border-radius--md, 16px);
+}
+
+.service-bg-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.service-bg-title {
+  font-size: 22px !important;
+  line-height: 1.25em !important;
+  margin: 0 0 10px 0 !important;
+  color: var(--hp-ink, #10160e);
+}
+
+.service-two-description {
+  font-size: 14px !important;
+  line-height: 1.5em !important;
+  color: var(--color--text-dark, #5c6659);
+  margin-bottom: 20px !important;
+}
+
+.service-bg-info .button-link {
+  margin-top: auto !important;
+  padding-top: 10px;
+}
+
+@media screen and (max-width: 991px) {
+  .grid-service-two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .grid-service-two {
+    grid-template-columns: 1fr;
+  }
+  .service-bg-media-frame {
+    height: 240px;
+  }
+}
+
+/* ============================================================================
+   Gallery Grid — Consistent Uniform Image Size & Aspect Ratio
+   ============================================================================ */
+.grid-tab-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+
+.gallery-lightbox {
+  display: block !important;
+  width: 100% !important;
+  height: 320px !important;
+  border-radius: var(--border-radius--md, 18px) !important;
+  overflow: hidden !important;
+  position: relative !important;
+  background-color: var(--color--gray-3, #f0f0f0);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gallery-lightbox:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.16);
+}
+
+.gallery-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: var(--border-radius--md, 18px) !important;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-lightbox:hover .gallery-image {
+  transform: scale(1.05);
+}
+
+/* ============================================================================
+   Gallery Modern Luxury Chip Filter Navigation & Responsive Rail
+   ============================================================================ */
+.gallery-section-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 100%;
+}
+
+.gallery-filter-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+
+.gallery-filter-rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(184, 145, 47, 0.22);
+  box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gallery-filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(22, 34, 21, 0.08);
+  background-color: #ffffff;
+  color: #3f473e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-filter-chip:hover {
+  background-color: #fcf9f2;
+  border-color: rgba(184, 145, 47, 0.4);
+  color: #141412;
+  transform: translateY(-1px);
+}
+
+.gallery-filter-chip.is-active {
+  background: linear-gradient(135deg, #152214 0%, #223520 100%) !important;
+  color: #f7e7ce !important;
+  border: 1.5px solid #c59a3f !important;
+  box-shadow: 0 4px 16px -2px rgba(197, 154, 63, 0.35);
+  font-weight: 600;
+  transform: scale(1.02);
+}
+
+.gallery-chip-label {
+  line-height: 1;
+}
+
+.gallery-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #646c62;
+  transition: all 0.25s ease;
+}
+
+.gallery-filter-chip.is-active .gallery-chip-count {
+  background-color: #c59a3f;
+  color: #152214;
+}
+
+/* Hover overlay zoom on cards */
+.gallery-image-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 32, 19, 0.6) 0%, transparent 60%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16px;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.gallery-lightbox:hover .gallery-image-hover-overlay {
+  opacity: 1;
+}
+
+.gallery-zoom-icon {
+  background: rgba(255, 255, 255, 0.95);
+  color: #141412;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transform: translateY(8px);
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-lightbox:hover .gallery-zoom-icon {
+  transform: translateY(0);
+  background: #ffffff;
+  color: #c59a3f;
+}
+
+/* Tab Pane Transitions */
+.gallery-tab-pane {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gallery-tab-pane.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media screen and (max-width: 991px) {
+  .grid-tab-gallery {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px !important;
+  }
+  .gallery-lightbox {
+    height: 280px !important;
+  }
+
+  .gallery-tab-section {
+    padding-top: 40px !important;
+    padding-bottom: 70px !important;
+  }
+
+  .gallery-filter-container {
+    padding: 0 16px;
+    width: 100%;
+  }
+
+  .gallery-filter-rail {
+    width: 100%;
+    border-radius: 16px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gallery-filter-chip {
+    scroll-snap-align: center;
+    padding: 10px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .grid-tab-gallery {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gallery-lightbox {
+    height: 320px !important;
+  }
+
+  .gallery-tab-section {
+    padding-top: 24px !important;
+    padding-bottom: 50px !important;
+  }
+
+  .gallery-section-wrapper {
+    gap: 20px;
+  }
+
+  .gallery-filter-container {
+    padding: 0 12px;
+  }
+
+  .gallery-filter-rail {
+    padding: 4px 8px;
+    gap: 8px;
+    border-radius: 9999px;
+  }
+
+  .gallery-filter-chip {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 13px;
   }
 }

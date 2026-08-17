@@ -21,21 +21,19 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      <Reveal as="section" className="gallery-tab-section" direction="fade">
+      <section className="gallery-tab-section" style={{ opacity: 1, visibility: "visible" }}>
         <div className="w-layout-blockcontainer container-medium w-container">
           <GalleryTabs />
 
-          <div className="section-title text-center">
+          <Reveal className="section-title text-center" direction="up" style={{ marginTop: "60px" }}>
             <h2 className="heading-h3">Video gallery</h2>
-          </div>
+          </Reveal>
 
           <div className="w-layout-grid grid-video">
             {galleryVideos.map((video) => (
               <div key={video.file} className="video-main-wrap">
                 <img src={hx(video.file)} alt={video.alt} className="video-image" />
                 <div className="video-lightbox-wrap">
-                  {/* The reference opens a YouTube embed in Webflow's lightbox.
-                      Without that JS, send viewers to Essencea's own channel. */}
                   <a
                     className="video-lightbox-link w-inline-block w-lightbox"
                     href={site.social.youtube}
@@ -56,7 +54,7 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
-      </Reveal>
+      </section>
     </main>
   );
 }

@@ -2,45 +2,24 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { hx } from "@/data/site";
+import { ExpandIcon } from "@/components/icons";
 import { galleryTabs, type GalleryImage } from "@/data/gallery";
-
-/**
- * Webflow's tabs + lightbox are pure JS, and that JS is not loaded here, so
- * both behaviours are reimplemented in React against the exact class contract
- * that ships in hairlux.css — no new CSS.
- *
- * Notes on two deliberate element choices:
- *
- * - Tab links are real `<button>`s. `.tab-link` declares its own background,
- *   padding, radius and font, so it fully overrides the UA button appearance
- *   and there is no visual regression.
- * - Lightbox triggers stay `<a>`, but with a real `href` pointing at the
- *   full-resolution image instead of the reference's dead `href="#"`. They are
- *   already keyboard operable as links, and they degrade to opening the image
- *   directly if JS fails. A `<button>` would regress here: `.gallery-lightbox`
- *   sets no padding or background, so the UA button defaults would inset the
- *   image inside the grid cell, and fixing that would need new CSS.
- * - The three lightbox controls follow Webflow's own output: `role="button"`
- *   nodes with `tabindex`, keyboard handlers and aria-labels. `.w-lightbox-*`
- *   controls are icon-only background images with no background-color of their
- *   own, so a real `<button>` would paint the UA button face behind the icon.
- */
+import { hx } from "@/data/site";
 
 const NOSCROLL = "w-lightbox-noscroll";
 
 export function GalleryTabs() {
   const uid = useId();
   const [active, setActive] = useState(0);
-  /** Index into the active tab's images, or null when the lightbox is closed. */
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const railRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLDivElement>(null);
-  /** The tile that opened the lightbox, so focus can be handed back. */
   const lastTriggerKey = useRef<string | null>(null);
 
   const items = galleryTabs[active].images;
@@ -58,10 +37,26 @@ export function GalleryTabs() {
     [items.length],
   );
 
-  // Switching tabs changes the lightbox set out from under it, so close first.
-  useEffect(() => {
+  const handleTabChange = (index: number) => {
+    if (index === active) return;
+    setIsTransitioning(true);
+    setActive(index);
     setOpenIndex(null);
-  }, [active]);
+
+    // Auto-scroll active tab into center view on mobile devices
+    const targetTab = tabRefs.current[index];
+    if (targetTab && railRef.current) {
+      targetTab.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
+    }
+
+    setTimeout(() => {
+      setIsTransitioning(false);
+    }, 240);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -87,7 +82,6 @@ export function GalleryTabs() {
       }
       if (e.key !== "Tab") return;
 
-      // Focus trap across the dialog's own focusable nodes.
       const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
         '[tabindex="0"], a[href]',
       );
@@ -115,7 +109,6 @@ export function GalleryTabs() {
     };
   }, [isOpen, close, step]);
 
-  // Hand focus back to the tile that opened the dialog.
   useEffect(() => {
     if (isOpen) return;
     const key = lastTriggerKey.current;
@@ -133,11 +126,10 @@ export function GalleryTabs() {
     else if (e.key === "End") next = last;
     if (next === null) return;
     e.preventDefault();
-    setActive(next);
+    handleTabChange(next);
     tabRefs.current[next]?.focus();
   };
 
-  /** Enter/Space activation for the `role="button"` lightbox controls. */
   const onControlKeyDown = (e: React.KeyboardEvent, action: () => void) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     e.preventDefault();
@@ -153,65 +145,90 @@ export function GalleryTabs() {
 
   return (
     <>
-      <div className="gallery-tabs w-tabs">
-        <div className="tabs-menu w-tab-menu" role="tablist" aria-label="Gallery categories">
-          {galleryTabs.map((tab, i) => (
-            <button
-              key={tab.slug}
-              type="button"
-              ref={(el) => {
-                tabRefs.current[i] = el;
-              }}
-              className={`tab-link w-inline-block w-tab-link${i === active ? " w--current" : ""}`}
-              data-w-tab={tab.dataWTab}
-              role="tab"
-              id={`${uid}-tab-${tab.slug}`}
-              aria-controls={`${uid}-panel-${tab.slug}`}
-              aria-selected={i === active}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
-              onKeyDown={(e) => onTabKeyDown(e, i)}
-            >
-              <div>{tab.label}</div>
-            </button>
-          ))}
+      <div className="gallery-section-wrapper">
+        {/* Luxury Modern Chip / Pill Filter Rail */}
+        <div className="gallery-filter-container">
+          <div
+            ref={railRef}
+            className="gallery-filter-rail"
+            role="tablist"
+            aria-label="Gallery category filters"
+          >
+            {galleryTabs.map((tab, i) => {
+              const isActive = i === active;
+              return (
+                <button
+                  key={tab.slug}
+                  type="button"
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  className={`gallery-filter-chip ${isActive ? "is-active" : ""}`}
+                  role="tab"
+                  id={`${uid}-tab-${tab.slug}`}
+                  aria-controls={`${uid}-panel-${tab.slug}`}
+                  aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => handleTabChange(i)}
+                  onKeyDown={(e) => onTabKeyDown(e, i)}
+                >
+                  <span className="gallery-chip-label">{tab.label}</span>
+                  <span className="gallery-chip-count">{tab.count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="w-tab-content">
-          {galleryTabs.map((tab, i) => (
-            <div
-              key={tab.slug}
-              className={`w-tab-pane${i === active ? " w--tab-active" : ""}`}
-              data-w-tab={tab.dataWTab}
-              role="tabpanel"
-              id={`${uid}-panel-${tab.slug}`}
-              aria-labelledby={`${uid}-tab-${tab.slug}`}
-            >
-              <div className="w-layout-grid grid-tab-gallery">
-                {tab.images.map((img, j) => (
-                  <a
-                    key={`${tab.slug}-${img.file}`}
-                    ref={(el) => {
-                      triggerRefs.current[`${i}-${j}`] = el;
-                    }}
-                    href={hx(img.full)}
-                    className="gallery-lightbox w-inline-block w-lightbox"
-                    aria-haspopup="dialog"
-                    aria-label={`Open larger image: ${img.alt}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openAt(i, j);
-                    }}
-                  >
-                    <img src={hx(img.file)} alt={img.alt} className="gallery-image" />
-                  </a>
-                ))}
+        {/* Gallery Image Grid with Smooth Fade/Scale Transition */}
+        <div className="gallery-grid-container">
+          {galleryTabs.map((tab, i) => {
+            if (i !== active) return null;
+            return (
+              <div
+                key={tab.slug}
+                className={`gallery-tab-pane ${isTransitioning ? "is-switching" : "is-active"}`}
+                role="tabpanel"
+                id={`${uid}-panel-${tab.slug}`}
+                aria-labelledby={`${uid}-tab-${tab.slug}`}
+              >
+                <div className="grid-tab-gallery">
+                  {tab.images.map((img, j) => (
+                    <a
+                      key={`${tab.slug}-${img.file}-${j}`}
+                      ref={(el) => {
+                        triggerRefs.current[`${i}-${j}`] = el;
+                      }}
+                      href={hx(img.full)}
+                      className="gallery-lightbox"
+                      aria-haspopup="dialog"
+                      aria-label={`Open photo: ${img.alt}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openAt(i, j);
+                      }}
+                    >
+                      <img
+                        src={hx(img.file)}
+                        alt={img.alt}
+                        className="gallery-image"
+                        loading={j < 4 ? "eager" : "lazy"}
+                      />
+                      <div className="gallery-image-hover-overlay">
+                        <span className="gallery-zoom-icon">
+                          <ExpandIcon size={15} />
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
+      {/* Lightbox Modal */}
       {mounted && current &&
         createPortal(
           <div
@@ -222,7 +239,6 @@ export function GalleryTabs() {
             aria-modal="true"
             aria-label={`${current.alt}. Image ${(openIndex ?? 0) + 1} of ${items.length}.`}
             onClick={(e) => {
-              // Only a click on the empty backdrop closes; the figure advances.
               if (e.target === e.currentTarget) close();
             }}
           >
@@ -249,7 +265,7 @@ export function GalleryTabs() {
               <div className="w-lightbox-strip">
                 {items.map((img, i) => (
                   <a
-                    key={img.file}
+                    key={`${img.file}-${i}`}
                     href={hx(img.full)}
                     className="w-lightbox-item"
                     aria-label={`Show image ${i + 1}: ${img.alt}`}

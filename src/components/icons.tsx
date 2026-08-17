@@ -73,6 +73,14 @@ export function FacebookIcon({ className, size = 20 }: IconProps) {
   );
 }
 
+export function YouTubeIcon({ className, size = 20 }: IconProps) {
+  return (
+    <Svg className={className} size={size} filled>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </Svg>
+  );
+}
+
 export function PhoneIcon({ className, size = 20 }: IconProps) {
   return (
     <Svg className={className} size={size}>
@@ -136,3 +144,21 @@ export function ArrowRightIcon({ className, size = 20 }: IconProps) {
     </Svg>
   );
 }
+
+export function SearchIcon({ className, size = 18 }: IconProps) {
+  return (
+    <Svg className={className} size={size}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.35-4.35" />
+    </Svg>
+  );
+}
+
+export function ExpandIcon({ className, size = 18 }: IconProps) {
+  return (
+    <Svg className={className} size={size}>
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </Svg>
+  );
+}
+
