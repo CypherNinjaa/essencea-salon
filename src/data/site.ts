@@ -8,7 +8,7 @@ export const site = {
   email: "essenceasalon@gmail.com",
   address: "Grand Apartment, Dak Bungalow Road, Patna",
   hours: [
-    { days: "Mon–Fri:", time: "10:00 AM – 8:30 PM" },
+    { days: "Mon–Fri:", time: "10:30 AM – 8:30 PM" },
     { days: "Sat–Sun:", time: "9:00 AM – 9:00 PM" },
   ],
   social: {

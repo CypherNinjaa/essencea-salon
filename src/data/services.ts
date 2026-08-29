@@ -101,20 +101,20 @@ export const serviceCategories: ServiceCategory[] = [
       { name: "Under-Eye & Skin Brightening Therapy" },
     ],
   },
-  {
-    slug: "spa",
-    title: "Relaxing Body Spa & Therapies",
-    description:
-      "Unwind with restorative spa massages, aroma oil therapies, and head-to-toe relaxation rituals.",
-    image: "6746c802ee31ac88eaaf76dc_service-image-06.avif",
-    items: [
-      { name: "Full Body Aromatherapy Spa Massage", popular: true },
-      { name: "Deep Tissue & Muscle Relief Therapy" },
-      { name: "Relaxing Head, Neck & Shoulder Massage", popular: true },
-      { name: "Exfoliating Body Polish & Scrub" },
-      { name: "Foot Reflexology Spa" },
-    ],
-  },
+  // {
+  //   slug: "spa",
+  //   title: "Relaxing Body Spa & Therapies",
+  //   description:
+  //     "Unwind with restorative spa massages, aroma oil therapies, and head-to-toe relaxation rituals.",
+  //   image: "6746c802ee31ac88eaaf76dc_service-image-06.avif",
+  //   items: [
+  //     { name: "Full Body Aromatherapy Spa Massage", popular: true },
+  //     { name: "Deep Tissue & Muscle Relief Therapy" },
+  //     { name: "Relaxing Head, Neck & Shoulder Massage", popular: true },
+  //     { name: "Exfoliating Body Polish & Scrub" },
+  //     { name: "Foot Reflexology Spa" },
+  //   ],
+  // },
   {
     slug: "mens-grooming",
     title: "Men's Grooming & Styling",
