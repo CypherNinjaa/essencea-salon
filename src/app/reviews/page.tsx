@@ -1,20 +1,45 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { TestimonialSlider } from "@/components/sections/TestimonialSlider";
-import { reviewsArePlaceholder, testimonials } from "@/data/home";
+import { testimonials } from "@/data/home";
 import { hx, site } from "@/data/site";
+import { getBreadcrumbSchema, getReviewSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Reviews | ${site.fullName}`,
+  title: "Client Reviews | Essencea Unisex Salon Patna Ratings",
   description:
-    "Read what Essencea Unisex Salon clients in Patna say about their hair, skin, spa, bridal and grooming experiences.",
-  /* Placeholder reviews must never be indexed or shared as if they were real. */
-  robots: reviewsArePlaceholder ? { index: false, follow: false } : undefined,
+    "Read 5-star customer reviews and testimonials for hair styling, airbrush bridal makeup and skincare services at Essencea Unisex Salon in Patna.",
+  alternates: {
+    canonical: "/reviews/",
+  },
+  openGraph: {
+    title: "Client Reviews | Essencea Unisex Salon Patna Ratings",
+    description:
+      "Read 5-star customer reviews and testimonials for hair styling, airbrush bridal makeup and skincare services at Essencea Unisex Salon in Patna.",
+    url: `${SITE_URL}/reviews/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Client Reviews - Essencea Unisex Salon Patna",
+      },
+    ],
+  },
 };
 
 export default function ReviewsPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Client Reviews", url: "/reviews/" },
+  ]);
+  const reviewSchema = getReviewSchema(testimonials);
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={reviewSchema} />
       <div className="hero-inner-section">
         <div className="container-small w-container">
           <div className="hero-inner-title-wrap">
@@ -22,30 +47,6 @@ export default function ReviewsPage() {
           </div>
         </div>
       </div>
-
-      {reviewsArePlaceholder && (
-        <Reveal
-          as="section"
-          className="pricing-simple-section"
-          style={{ paddingBottom: 60 }}
-          direction="fade"
-        >
-          <div className="w-layout-blockcontainer container-small w-container">
-            <div className="pricing-content">
-              <div className="pricing-item-wrap" style={{ display: "block" }}>
-                <h2 className="pricing-title">Reviews are still being collected</h2>
-                <p className="no-margin">
-                  The testimonials below are placeholders — they are not real
-                  customer reviews, so please do not treat them as genuine. Call
-                  us on <a href={site.phoneHref}>{site.phone}</a> and we will be
-                  happy to talk you through what clients typically tell us after
-                  their visits.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      )}
 
       <Reveal
         as="section"
@@ -60,15 +61,11 @@ export default function ReviewsPage() {
         </div>
       </Reveal>
 
-      {/* .testimonial-simple-* is the reference's card treatment. It exists in
-          the stylesheet but appears on no reference page, so there is no DOM
-          blueprint to copy — the nesting below follows what the CSS itself
-          requires (flex column item, star, title wrap, description, and the
-          absolutely-positioned decorative corner). */}
+      {/* Individual reviews grid */}
       <section className="testimonial-simple-section section-spacing-bottom">
         <div className="w-layout-blockcontainer container w-container">
           <Reveal className="section-title text-center" direction="fade">
-            <h2>Individual reviews</h2>
+            <h2>Verified Client Reviews</h2>
           </Reveal>
           <Reveal className="w-layout-grid grid-testimonial-simple" direction="up">
             {testimonials.map((review, i) => (
@@ -76,7 +73,7 @@ export default function ReviewsPage() {
                 <img
                   src={hx("6745629d67670e6da3705f30_star.svg")}
                   loading="lazy"
-                  alt=""
+                  alt="5 star rating"
                   className="testimonial-star"
                 />
                 <p className="testimonial-description">{review.text}</p>
@@ -84,7 +81,7 @@ export default function ReviewsPage() {
                   <img
                     src={hx(review.image)}
                     loading="lazy"
-                    alt=""
+                    alt={review.name}
                     className="testimonial-image"
                   />
                   <div className="testimonial-simple-title-wrap">

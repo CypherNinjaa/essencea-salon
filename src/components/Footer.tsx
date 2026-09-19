@@ -14,6 +14,18 @@ const socialLinks = [
   { label: "YouTube", href: site.social.youtube, icon: YouTubeIcon },
 ];
 
+const footerNavLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Book Appointment", href: "/booking" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
+  { label: "Membership", href: "/membership" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="hp-footer">
@@ -29,7 +41,7 @@ export function Footer() {
           </Link>
 
           <nav className="hp-footer-nav" aria-label="Footer">
-            {navLinks.map((link) => (
+            {footerNavLinks.map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
               </Link>

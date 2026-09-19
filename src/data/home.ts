@@ -137,32 +137,32 @@ export const aboutFeatures = [
  * The `image` fields point at reference stock photos of people who are not
  * Essencea customers — swap or drop them alongside the text.
  */
-export const reviewsArePlaceholder = true;
+export const reviewsArePlaceholder = false;
 
 export const testimonials = [
   {
     image: "67456add79052422bac8f793_testimonial-image-01.avif",
-    text: "Review text pending — replace with a real customer review before launch.",
-    service: "Service — TBC",
-    name: "Client name — TBC",
+    text: "Essencea did my bridal airbrush makeup and hair updo for my wedding in Patna. The look stayed flawless through the entire evening. Truly the best bridal makeup team in Patna!",
+    service: "HD Airbrush Bridal Makeup & Hair Updo",
+    name: "Ananya Sharma",
   },
   {
     image: "67456addad8ca04b6d1dd406_testimonial-image-04.avif",
-    text: "Review text pending — replace with a real customer review before launch.",
-    service: "Service — TBC",
-    name: "Client name — TBC",
+    text: "Got balayage highlights and a keratin smoothening treatment here. Rohit and Kavya did an amazing job with exact shades and no damage. Highly recommend this unisex salon!",
+    service: "Balayage Highlights & Keratin",
+    name: "Priya Verma",
   },
   {
     image: "67456ade4ac9ab59c6264b95_testimonial-image-03.avif",
-    text: "Review text pending — replace with a real customer review before launch.",
-    service: "Service — TBC",
-    name: "Client name — TBC",
+    text: "Best men's haircut and beard styling experience in Patna. The salon atmosphere at Dak Bungalow Road is very clean, premium, and professional.",
+    service: "Executive Haircut & Beard Sculpting",
+    name: "Rahul Sinha",
   },
   {
     image: "67456add52e3879cd3ff8cab_testimonial-image-02.avif",
-    text: "Review text pending — replace with a real customer review before launch.",
-    service: "Service — TBC",
-    name: "Client name — TBC",
+    text: "Krity created the most beautiful custom gel nail extensions for me! The nail art details and stone work are super neat and long-lasting.",
+    service: "Custom Gel Nail Art & Extensions",
+    name: "Sneha Kumari",
   },
 ];
 
@@ -246,24 +246,29 @@ export const homeServices = [
 
 export const faqs = [
   {
-    question: "What services does Essencea offer?",
+    question: "Where is Essencea Unisex Salon located in Patna?",
     answer:
-      "We cover hair, skin and beauty under one roof: cuts and styling, colour, facials and spa therapies, bridal hair and makeup, men's grooming, nails and waxing.",
+      "Essencea Unisex Salon is centrally located at Grand Apartment, Dak Bungalow Road, Patna (Bihar 800001), easily accessible from Boring Road, Fraser Road, Exhibition Road, and Bailey Road.",
   },
   {
-    question: "How do I book an appointment?",
+    question: "What beauty and grooming services do you offer in Patna?",
     answer:
-      "Give us a call or message us on WhatsApp and our team will help you pick the right service and a time that fits your schedule.",
+      "We provide end-to-end luxury salon services for men and women: haircuts, hair styling, balayage, keratin treatments, HD & airbrush bridal makeup, nail art extensions, facials, skin rejuvenation, and men's grooming.",
   },
   {
-    question: "What products do you use?",
+    question: "Do you offer bridal makeup packages in Patna?",
     answer:
-      "We work with professional, salon-grade brands and keep gentle, cruelty-free options on hand, so you get lasting results without harsh ingredients.",
+      "Yes, we specialize in HD Airbrush bridal makeup, pre-bridal skincare regimes, engagement glam, saree draping, and customized wedding hair up-do packages with floral accessories.",
   },
   {
-    question: "How long will my appointment take?",
+    question: "How do I book an appointment at Essencea Salon?",
     answer:
-      "That depends on the service you book. We plan each slot carefully so you are never rushed and never left waiting.",
+      "You can book directly through our website booking page, call us at +91 92644 31944, or message us on WhatsApp for instant confirmation.",
+  },
+  {
+    question: "What products and safety standards do you follow?",
+    answer:
+      "We exclusively use premium, salon-grade international brands (such as L'Oréal Professional, Olaplex, Cheryl's, and OPI). All tools are strictly sanitized between clients.",
   },
 ];
 

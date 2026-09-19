@@ -1,22 +1,47 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { hx, site } from "@/data/site";
 import { galleryVideos } from "@/data/gallery";
 import { GalleryTabs } from "./_components/GalleryTabs";
+import { getBreadcrumbSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Gallery — ${site.fullName}`,
+  title: "Salon Work Gallery Patna | Bridal Makeup & Hair | Essencea",
   description:
-    "Browse hair colouring, styling and treatment work from the team at Essencea Unisex Salon in Patna.",
+    "View our portfolio of bridal transformations, trendy hair color, festive up-dos and gel nail extensions created at Essencea Unisex Salon in Patna.",
+  alternates: {
+    canonical: "/gallery/",
+  },
+  openGraph: {
+    title: "Salon Work Gallery Patna | Bridal Makeup & Hair | Essencea",
+    description:
+      "View our portfolio of bridal transformations, trendy hair color, festive up-dos and gel nail extensions created at Essencea Unisex Salon in Patna.",
+    url: `${SITE_URL}/gallery/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Essencea Salon Gallery Patna",
+      },
+    ],
+  },
 };
 
 export default function GalleryPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Gallery", url: "/gallery/" },
+  ]);
+
   return (
     <main>
+      <JsonLd data={breadcrumbs} />
       <div className="hero-inner-section">
         <div className="container-small w-container">
           <div className="hero-inner-title-wrap">
-            <h1 className="hero-inner-title">Our gallery</h1>
+            <h1 className="hero-inner-title">Our Salon Gallery</h1>
           </div>
         </div>
       </div>

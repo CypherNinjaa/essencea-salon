@@ -1,0 +1,6 @@
+# https://essencea.in robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://essencea.in/sitemap.xml
+Host: https://essencea.in

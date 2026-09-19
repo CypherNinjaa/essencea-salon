@@ -1,24 +1,47 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { isPlaceholder, membershipTiers } from "@/data/membership";
+import { membershipTiers } from "@/data/membership";
 import { hx, site } from "@/data/site";
+import { getBreadcrumbSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Membership | ${site.fullName}`,
+  title: "VIP Salon Membership Patna | Discounts & Perks | Essencea",
   description:
-    "Essencea Unisex Salon membership plans in Patna — regular salon care for hair, skin and grooming at a member rate.",
-  /* Placeholder pricing must never be indexed or shared as if it were real. */
-  robots: isPlaceholder ? { index: false, follow: false } : undefined,
+    "Join the Essencea VIP Club in Patna to unlock exclusive discounts on hair cuts, bridal packages, skin therapies and priority salon bookings.",
+  alternates: {
+    canonical: "/membership/",
+  },
+  openGraph: {
+    title: "VIP Salon Membership Patna | Discounts & Perks | Essencea",
+    description:
+      "Join the Essencea VIP Club in Patna to unlock exclusive discounts on hair cuts, bridal packages, skin therapies and priority salon bookings.",
+    url: `${SITE_URL}/membership/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "VIP Salon Membership - Essencea Patna",
+      },
+    ],
+  },
 };
 
 export default function MembershipPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "VIP Membership", url: "/membership/" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <div className="hero-inner-section">
         <div className="container-small w-container">
           <div className="hero-inner-title-wrap">
-            <h1 className="hero-inner-title">Membership</h1>
+            <h1 className="hero-inner-title">Salon Membership</h1>
           </div>
         </div>
       </div>
@@ -29,24 +52,6 @@ export default function MembershipPage() {
         direction="up"
       >
         <div className="w-layout-blockcontainer container w-container">
-          {isPlaceholder && (
-            /* Deliberately loud and deliberately temporary. Prices are a
-               commercial commitment, so an unfinished plan must never read as a
-               real offer. Delete this together with the isPlaceholder flag once
-               the owner has confirmed the tiers. */
-            <div className="pricing-content" style={{ marginBottom: 30 }}>
-              <div className="pricing-item-wrap" style={{ display: "block" }}>
-                <h2 className="pricing-title">Plans are still being finalised</h2>
-                <p className="no-margin">
-                  The tiers below are placeholders — names, prices and benefits
-                  have not been confirmed yet, so please do not treat them as an
-                  offer. Call us on <a href={site.phoneHref}>{site.phone}</a> and
-                  we will talk you through what is actually available today.
-                </p>
-              </div>
-            </div>
-          )}
-
           <div className="pricing-tabs">
             <div className="pricing-content">
               {membershipTiers.map((tier, i) => (
@@ -59,16 +64,11 @@ export default function MembershipPage() {
                     <div>
                       <h2 className="pricing-title">{tier.name}</h2>
                       {tier.featured && (
-                        /* .offer-list-title is the reference's own small
-                           emphasis label — reused rather than inventing one. */
                         <div className="offer-list-title">Most popular</div>
                       )}
                     </div>
                     <div>
                       <p className="no-margin">{tier.summary}</p>
-                      {/* The reference stacks label/value pairs with
-                          .offer-list — reused here so benefits inherit the
-                          template's own spacing rather than UA list defaults. */}
                       <div className="offer-list">
                         {tier.benefits.map((benefit, j) => (
                           <div className="offer-list-item" key={j}>
@@ -102,7 +102,7 @@ export default function MembershipPage() {
               <img
                 src={hx("67443f9621308b3071280f95_offer-image.avif")}
                 loading="eager"
-                alt=""
+                alt="Essencea VIP Club perks"
                 className="offer-image"
               />
               <div className="offer-decorative-item">

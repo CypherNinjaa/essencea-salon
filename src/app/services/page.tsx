@@ -1,14 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { ServiceCardCarousel } from "@/components/ServiceCardCarousel";
 import { serviceCategories } from "@/data/services";
 import { hx, site } from "@/data/site";
+import { getBreadcrumbSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Services — Hair, Up-Do, Airbrush Bridal, Nail Art, Skin & Spa | ${site.fullName}`,
+  title: "Salon Services in Patna | Hair, Bridal, Nails & Skin | Essencea",
   description:
-    "Explore Essencea Unisex Salon in Patna: hair up-do & festive styling, HD airbrush bridal makeup, custom gel nail art & extensions, hair cuts and coloring, skin facials, body spa, men's grooming.",
+    "Explore luxury salon services at Essencea Patna: precision haircuts, balayage, festive hair up-dos, HD airbrush bridal makeup, gel nail art & skin facials.",
+  alternates: {
+    canonical: "/services/",
+  },
+  openGraph: {
+    title: "Salon Services in Patna | Hair, Bridal, Nails & Skin | Essencea",
+    description:
+      "Explore luxury salon services at Essencea Patna: precision haircuts, balayage, festive hair up-dos, HD airbrush bridal makeup, gel nail art & skin facials.",
+    url: `${SITE_URL}/services/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Essencea Salon Services Patna - Bridal Makeup & Hair Styling",
+      },
+    ],
+  },
 };
 
 const hairUpDoShowcase = [
@@ -71,8 +90,14 @@ const nailArtShowcase = [
 ];
 
 export default function ServicesPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Services", url: "/services/" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <div className="hero-inner-section">
         <div className="container-small w-container">
           <div className="hero-inner-title-wrap">

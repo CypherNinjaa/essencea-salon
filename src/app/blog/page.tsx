@@ -1,22 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { hx, site } from "@/data/site";
 import { blogPosts } from "@/data/blog";
+import { getBreadcrumbSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Blog — ${site.fullName}`,
+  title: "Beauty & Hair Care Tips Blog | Essencea Salon Patna",
   description:
-    "Hair, skin, bridal and spa advice from the stylists and therapists at Essencea Unisex Salon, Patna.",
+    "Expert hair styling advice, bridal makeup trends, skincare routines and monsoon hair care tips from top beauty stylists at Essencea Salon in Patna.",
+  alternates: {
+    canonical: "/blog/",
+  },
+  openGraph: {
+    title: "Beauty & Hair Care Tips Blog | Essencea Salon Patna",
+    description:
+      "Expert hair styling advice, bridal makeup trends, skincare routines and monsoon hair care tips from top beauty stylists at Essencea Salon in Patna.",
+    url: `${SITE_URL}/blog/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Essencea Salon Beauty Blog Patna",
+      },
+    ],
+  },
 };
 
 export default function BlogPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Beauty Blog", url: "/blog/" },
+  ]);
+
   return (
     <main>
+      <JsonLd data={breadcrumbs} />
       <div className="hero-inner-section">
         <div className="container-small w-container">
           <div className="hero-inner-title-wrap">
-            <h1 className="hero-inner-title">Our blog</h1>
+            <h1 className="hero-inner-title">Our Beauty & Hair Care Blog</h1>
           </div>
         </div>
       </div>
@@ -27,8 +52,6 @@ export default function BlogPage() {
             <div role="list" className="grid-blog w-dyn-items">
               {blogPosts.map((post) => (
                 <div key={post.slug} role="listitem" className="w-dyn-item">
-                  {/* Detail pages are out of scope, so every card returns to
-                      /blog. The anchor and its classes are unchanged. */}
                   <Link href="/blog" className="blog-item w-inline-block">
                     <div className="blog-info">
                       <div>
@@ -39,25 +62,22 @@ export default function BlogPage() {
                         <div className="button-small">Read more</div>
                       </div>
                     </div>
-                    {/* The reference repeats this id on all six cards; the
-                        `order:-9999` rule keyed to it is what lifts the image
-                        above the text below 991px, so it is kept verbatim. */}
                     <div
                       id="w-node-_637f4b55-aaf3-ce60-32a5-bc1c859f3ba7-35f0ba31"
                       className="blog-image-wrap"
                     >
-                      <img src={hx(post.image)} alt="" className="blog-image" />
+                      <img
+                        src={hx(post.image)}
+                        alt={post.title}
+                        loading="lazy"
+                        className="blog-image"
+                      />
                     </div>
                   </Link>
                 </div>
               ))}
             </div>
 
-            {/* The reference paginates a CMS collection across two pages. Every
-                Essencea post fits on this one, so the row keeps the reference's
-                .pagination grid and truthful count but drops the "Next"
-                control: a button-styled div reads as clickable to sighted users
-                even when hidden from assistive tech, and there is no page 2. */}
             <div
               role="navigation"
               aria-label="Blog pages"

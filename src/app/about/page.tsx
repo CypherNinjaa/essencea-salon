@@ -1,19 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { hx, locations, mapsUrl, site } from "@/data/site";
 import { TeamGrid } from "@/components/sections/TeamGrid";
+import { getBreadcrumbSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `About us | ${site.fullName}`,
+  title: "About Essencea Unisex Salon Patna | Top Stylists & Artists",
   description:
-    "Meet Essencea Unisex Salon in Patna — our story, our stylists, and the personalised hair, skin, spa and bridal care we have built our name on.",
+    "Meet the master stylists, bridal makeup artists and nail technicians at Essencea Unisex Salon in Patna. Delivering personalized luxury beauty care since 2014.",
+  alternates: {
+    canonical: "/about/",
+  },
+  openGraph: {
+    title: "About Essencea Unisex Salon Patna | Top Stylists & Artists",
+    description:
+      "Meet the master stylists, bridal makeup artists and nail technicians at Essencea Unisex Salon in Patna. Delivering personalized luxury beauty care since 2014.",
+    url: `${SITE_URL}/about/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "About Essencea Unisex Salon Patna",
+      },
+    ],
+  },
 };
 
-
 export default function AboutPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "About Us", url: "/about/" },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <Reveal as="section" className="about-hero-section" direction="fade">
         <div className="w-layout-blockcontainer container w-container">
           <div className="about-hero-wrap">

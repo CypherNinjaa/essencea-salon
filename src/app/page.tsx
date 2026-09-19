@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import {
   ArrowRightIcon,
   ClockIcon,
@@ -18,13 +19,31 @@ import { ServiceCardCarousel } from "@/components/ServiceCardCarousel";
 import { HomeContactForm } from "@/components/sections/HomeContactForm";
 import { HomeWorkGrid } from "@/components/sections/HomeWorkGrid";
 import { TeamGrid } from "@/components/sections/TeamGrid";
-import { homeServices, team } from "@/data/home";
+import { faqs, homeServices, team } from "@/data/home";
 import { hx, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
+import { getFaqSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `${site.fullName} — Hair, Skin, Makeup & Nails in Patna`,
+  title: "Essencea Unisex Salon Patna | Hair, Skin, Makeup & Nail Experts",
   description:
-    "Essencea Unisex Salon on Dak Bungalow Road, Patna. Expert haircuts and colour, facials and skin care, bridal makeup and nail art. Call, WhatsApp or book online.",
+    "Experience luxury haircuts, HD airbrush bridal makeup, skin facials & nail art at Essencea Unisex Salon on Dak Bungalow Road, Patna. Book appointment today.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Essencea Unisex Salon Patna | Hair, Skin, Makeup & Nail Experts",
+    description:
+      "Experience luxury haircuts, HD airbrush bridal makeup, skin facials & nail art at Essencea Unisex Salon on Dak Bungalow Road, Patna. Book appointment today.",
+    url: SITE_URL,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Essencea Unisex Salon Patna - Bridal Makeup & Hair Care",
+      },
+    ],
+  },
 };
 
 const serviceIcons = {
@@ -41,13 +60,16 @@ const socialLinks = [
 ];
 
 export default function Home() {
+  const faqSchema = getFaqSchema(faqs);
+
   return (
     <main>
+      <JsonLd data={faqSchema} />
       {/* 1 — hero */}
       <section className="hp-hero">
         <img
           src={hx("67480efa1e3d8a0d637188bc_about-hero-image.avif")}
-          alt=""
+          alt="Essencea Unisex Salon luxury interior in Patna"
           className="hp-hero-bg"
           fetchPriority="high"
         />

@@ -1,19 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { HomeContactForm } from "@/components/sections/HomeContactForm";
+import { faqs } from "@/data/home";
 import { hx, locations, mapsEmbedUrl, mapsUrl, site } from "@/data/site";
+import { getBreadcrumbSchema, getFaqSchema, SITE_URL } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `Contact us | ${site.fullName}`,
+  title: "Contact Essencea Salon Patna | Dak Bungalow Road Address",
   description:
-    "Get in touch with Essencea Unisex Salon in Patna — opening hours, address, phone number and answers to the questions we hear most often.",
+    "Find Essencea Unisex Salon at Grand Apartment, Dak Bungalow Road, Patna. View salon opening hours, phone number, Google map location and get in touch.",
+  alternates: {
+    canonical: "/contact/",
+  },
+  openGraph: {
+    title: "Contact Essencea Salon Patna | Dak Bungalow Road Address",
+    description:
+      "Find Essencea Unisex Salon at Grand Apartment, Dak Bungalow Road, Patna. View salon opening hours, phone number, Google map location and get in touch.",
+    url: `${SITE_URL}/contact/`,
+    images: [
+      {
+        url: "/services/bridal-airbrush-1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Contact Essencea Unisex Salon Patna",
+      },
+    ],
+  },
 };
 
 export default function ContactPage() {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "/" },
+    { name: "Contact Us", url: "/contact/" },
+  ]);
+  const faqSchema = getFaqSchema(faqs);
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={faqSchema} />
       <Reveal as="section" className="contact-hero-section" direction="fade">
         <div className="w-layout-blockcontainer container w-container">
           <div className="section-title text-center">
