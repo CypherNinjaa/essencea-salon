@@ -157,8 +157,15 @@ export default function DeveloperPage() {
       <JsonLd data={breadcrumbs} />
       <JsonLd data={personSchema} />
 
-      {/* Hero Header */}
-      <section style={{ padding: "80px 0 50px", borderBottom: "1px solid rgba(229, 211, 169, 0.15)" }}>
+      {/* Hero Header - styled with negative top margin to sit behind the transparent navbar */}
+      <section
+        style={{
+          marginTop: "-140px",
+          paddingTop: "180px",
+          paddingBottom: "60px",
+          borderBottom: "1px solid rgba(229, 211, 169, 0.15)",
+        }}
+      >
         <div className="container w-container">
           <div
             style={{
