@@ -24,6 +24,7 @@ const footerNavLinks = [
   { label: "Blog", href: "/blog" },
   { label: "Membership", href: "/membership" },
   { label: "Contact", href: "/contact" },
+  { label: "Developer Profile", href: "/developer" },
 ] as const;
 
 export function Footer() {
@@ -66,7 +67,19 @@ export function Footer() {
 
         <div className="hp-footer-bar">
           <span>
-            © {new Date().getFullYear()} {site.fullName}. All rights reserved.
+            © {new Date().getFullYear()} {site.fullName}. All rights reserved. · Developed by{" "}
+            <Link
+              href="/developer"
+              style={{
+                color: "#D5A755",
+                fontWeight: 600,
+                textDecoration: "none",
+                borderBottom: "1px solid rgba(213, 167, 85, 0.4)",
+                paddingBottom: "1px",
+              }}
+            >
+              Vikash Kumar
+            </Link>
           </span>
           <a href={site.phoneHref}>{site.phone}</a>
         </div>
