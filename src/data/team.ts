@@ -1,13 +1,35 @@
 /**
- * Real team data provided by the client for Essencea Unisex Salon.
- * Ordered: 1. Arpit (Operations Head), 2-4. 3 Ladies (Kavya, Krity, Nidhi), 5-6. 2 Gentlemen (Rohit, Udit).
- * Used globally across Home, About, and any team components.
+ * Real team and leadership data for Essencea Unisex Salon.
+ * Owners & Founders: Aditya Agarwal & Dev Jyoti.
+ * Salon Specialists: Arpit (Operations Head), 3 Ladies (Kavya, Krity, Nidhi), 2 Gentlemen (Rohit, Udit).
  */
+export type Owner = {
+  name: string;
+  position: string;
+  description: string;
+  instagram?: string;
+};
+
+export const owners: Owner[] = [
+  {
+    name: "Aditya Agarwal",
+    position: "Founder & Owner",
+    description: "Co-founder leading strategic growth and bringing world-class salon luxury, modern infrastructure, and customer excellence to Patna.",
+  },
+  {
+    name: "Dev Jyoti",
+    position: "Founder & Owner",
+    description: "Co-founder leading brand vision, salon aesthetics, premium client satisfaction, and innovative styling standards at Essencea.",
+    instagram: "https://www.instagram.com/devjyoti_vip",
+  },
+];
+
 export type TeamMember = {
   name: string;
   position: string;
   image: string;
   description?: string;
+  instagram?: string;
 };
 
 export const teamMembers: TeamMember[] = [

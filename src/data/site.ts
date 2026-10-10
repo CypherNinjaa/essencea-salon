@@ -2,14 +2,23 @@
 export const site = {
   name: "Essencea",
   fullName: "Essencea Unisex Salon",
+  owners: [
+    { name: "Aditya Agarwal", role: "Owner & Founder" },
+    {
+      name: "Dev Jyoti",
+      role: "Owner & Founder",
+      instagram: "https://www.instagram.com/devjyoti_vip",
+    },
+  ],
   phone: "+91 92644 31944",
   phoneHref: "tel:+919264431944",
   whatsapp: "https://wa.me/919264431944",
   email: "essenceasalon@gmail.com",
   address: "Grand Apartment, Dak Bungalow Road, Patna",
   hours: [
-    { days: "Mon–Fri:", time: "10:30 AM – 8:30 PM" },
-    { days: "Sat–Sun:", time: "9:00 AM – 9:00 PM" },
+    { days: "Mon, Wed–Sat:", time: "11:00 AM – 8:30 PM" },
+    { days: "Sunday:", time: "10:00 AM – 8:30 PM" },
+    { days: "Tuesday:", time: "Closed" },
   ],
   social: {
     facebook: "https://www.facebook.com/share/1BbPkfDzw7/?mibextid=wwXIfr",

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { JsonLd } from "@/components/JsonLd";
+import { DeveloperConsoleCredit } from "@/components/DeveloperConsoleCredit";
 import { defaultSeo, getLocalBusinessSchema, getWebsiteSchema, SITE_URL } from "@/data/seo";
 
 const inter = Inter({
@@ -111,6 +112,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppFab />
+        <DeveloperConsoleCredit />
       </body>
     </html>
   );

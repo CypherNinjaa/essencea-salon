@@ -21,15 +21,12 @@ import { site } from "@/data/site";
 /**
  * Bookable start times.
  *
- * Derived by hand from `site.hours` — weekdays run 10:00 AM – 8:30 PM and
- * weekends 9:00 AM – 9:00 PM, so a single 10:00-start list stays inside
- * opening hours every day. Half-hourly, stopping at 19:30 so the last slot
- * still fits inside closing time. If the salon ever runs different hours per
- * day this needs to become a function of the selected date.
+ * Derived from `site.hours` — opens at 10:00 AM on Sunday, 11:00 AM other open days,
+ * closing at 8:30 PM (Tuesday closed). Half-hourly slots run from 10:00 AM to 8:00 PM.
  */
 const TIME_SLOTS = (() => {
   const slots: string[] = [];
-  for (let minutes = 10 * 60; minutes <= 19 * 60 + 30; minutes += 30) {
+  for (let minutes = 10 * 60; minutes <= 20 * 60; minutes += 30) {
     const h24 = Math.floor(minutes / 60);
     const mm = minutes % 60 === 0 ? "00" : "30";
     const h12 = h24 > 12 ? h24 - 12 : h24;

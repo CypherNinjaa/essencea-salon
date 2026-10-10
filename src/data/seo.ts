@@ -69,15 +69,15 @@ export function getLocalBusinessSchema() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "10:30",
+        dayOfWeek: ["Monday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "11:00",
         closes: "20:30",
       },
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
-        opens: "09:00",
-        closes: "21:00",
+        dayOfWeek: ["Sunday"],
+        opens: "10:00",
+        closes: "20:30",
       },
     ],
     areaServed: [

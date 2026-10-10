@@ -105,8 +105,11 @@ export default function Home() {
               <span className="hp-hero-meta-item hp-hero-hours-item">
                 <ClockIcon size={18} className="hp-hero-clock-icon" />
                 <span className="hp-hero-hours-list">
-                  <span>{site.hours[0].days.replace(":", "")} {site.hours[0].time}</span>
-                  <span>{site.hours[1].days.replace(":", "")} {site.hours[1].time}</span>
+                  {site.hours.map((h) => (
+                    <span key={h.days}>
+                      {h.days.replace(":", "")} {h.time}
+                    </span>
+                  ))}
                 </span>
               </span>
               <span className="hp-hero-social">

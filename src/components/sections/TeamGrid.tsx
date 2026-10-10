@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { teamMembers } from "@/data/team";
+import { InstagramIcon, SparklesIcon } from "@/components/icons";
+import { owners, teamMembers } from "@/data/team";
 import { hx, site } from "@/data/site";
 
 interface TeamGridProps {
@@ -17,8 +18,125 @@ export function TeamGrid({
   return (
     <section className="essencea-team-section">
       <div className="container w-container">
+        {/* Leadership & Owners */}
         <Reveal className="hp-head hp-head--center" direction="up">
-          <span className="hp-eyebrow">Our Team</span>
+          <span className="hp-eyebrow">Leadership &amp; Vision</span>
+          <h2 className="hp-title">Founders &amp; Owners</h2>
+          <p className="hp-sub">
+            The visionary leadership behind Essencea Unisex Salon, dedicated to bringing premium hair, beauty, and luxury bridal services to Patna.
+          </p>
+        </Reveal>
+
+        <Reveal direction="up" delay={80}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: "24px",
+              maxWidth: "840px",
+              margin: "24px auto 60px",
+            }}
+          >
+            {owners.map((owner) => (
+              <div
+                key={owner.name}
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: "20px",
+                  padding: "32px 28px",
+                  border: "1px solid rgba(184, 145, 47, 0.3)",
+                  boxShadow: "0 16px 40px -16px rgba(20, 20, 18, 0.08)",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "-15px",
+                    right: "-15px",
+                    width: "80px",
+                    height: "80px",
+                    borderRadius: "50%",
+                    background: "radial-gradient(circle, rgba(213, 167, 85, 0.15) 0%, transparent 70%)",
+                    pointerEvents: "none",
+                  }}
+                />
+                <div>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      padding: "4px 12px",
+                      borderRadius: "999px",
+                      backgroundColor: "rgba(184, 145, 47, 0.12)",
+                      color: "#A67C2E",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      marginBottom: "12px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.5px",
+                    }}
+                  >
+                    <SparklesIcon size={14} />
+                    {owner.position}
+                  </div>
+                  <h3
+                    style={{
+                      fontSize: "22px",
+                      fontWeight: 700,
+                      color: "#141412",
+                      margin: "0 0 10px",
+                      fontFamily: "var(--font-heading, inherit)",
+                    }}
+                  >
+                    {owner.name}
+                  </h3>
+                  <p
+                    style={{
+                      fontSize: "14px",
+                      lineHeight: "1.6",
+                      color: "#555",
+                      margin: "0 0 16px",
+                    }}
+                  >
+                    {owner.description}
+                  </p>
+                </div>
+
+                {owner.instagram && (
+                  <div style={{ marginTop: "auto", paddingTop: "8px" }}>
+                    <a
+                      href={owner.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        fontSize: "13.5px",
+                        fontWeight: 600,
+                        color: "#E1306C",
+                        textDecoration: "none",
+                      }}
+                    >
+                      <InstagramIcon size={17} />
+                      <span>Follow on Instagram</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Salon Specialists Grid */}
+        <Reveal className="hp-head hp-head--center" direction="up">
+          <span className="hp-eyebrow">Our Specialists</span>
           <h2 className="hp-title">{title}</h2>
           {subtitle && <p className="hp-sub">{subtitle}</p>}
         </Reveal>
