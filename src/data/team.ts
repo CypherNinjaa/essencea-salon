@@ -17,8 +17,6 @@ export const owners: Owner[] = [
     name: "Aditya Agarwal",
     position: "Founder & Owner",
     description: "Co-founder leading strategic growth and bringing world-class salon luxury, modern infrastructure, and customer excellence to Patna.",
-    phone: "+91 99340 00003",
-    phoneHref: "tel:+919934000003",
   },
   {
     name: "Dev Jyoti",
