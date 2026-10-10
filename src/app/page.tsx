@@ -255,6 +255,8 @@ export default function Home() {
                     <div className="hp-contact-row-label">Call us</div>
                     <div className="hp-contact-row-value">
                       <a href={site.phoneHref}>{site.phone}</a>
+                      <span style={{ margin: "0 6px", opacity: 0.5 }}>·</span>
+                      <a href={site.ownerPhoneHref} title="Owner direct line">{site.ownerPhone}</a>
                     </div>
                   </div>
                 </div>

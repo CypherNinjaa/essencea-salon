@@ -12,6 +12,8 @@ export const site = {
   ],
   phone: "+91 92644 31944",
   phoneHref: "tel:+919264431944",
+  ownerPhone: "+91 99340 00003",
+  ownerPhoneHref: "tel:+919934000003",
   whatsapp: "https://wa.me/919264431944",
   email: "essenceasalon@gmail.com",
   address: "Grand Apartment, Dak Bungalow Road, Patna",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { InstagramIcon, SparklesIcon } from "@/components/icons";
+import { InstagramIcon, PhoneIcon, SparklesIcon } from "@/components/icons";
 import { owners, teamMembers } from "@/data/team";
 import { hx, site } from "@/data/site";
 
@@ -108,8 +108,35 @@ export function TeamGrid({
                   </p>
                 </div>
 
-                {owner.instagram && (
-                  <div style={{ marginTop: "auto", paddingTop: "8px" }}>
+                <div
+                  style={{
+                    marginTop: "auto",
+                    paddingTop: "12px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                    borderTop: "1px solid rgba(0, 0, 0, 0.06)",
+                  }}
+                >
+                  {owner.phone && (
+                    <a
+                      href={owner.phoneHref || `tel:${owner.phone.replace(/\s+/g, "")}`}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        fontSize: "13.5px",
+                        fontWeight: 600,
+                        color: "#0f231c",
+                        textDecoration: "none",
+                      }}
+                    >
+                      <PhoneIcon size={16} className="hp-gold" />
+                      <span>{owner.phone}</span>
+                    </a>
+                  )}
+
+                  {owner.instagram && (
                     <a
                       href={owner.instagram}
                       target="_blank"
@@ -124,11 +151,11 @@ export function TeamGrid({
                         textDecoration: "none",
                       }}
                     >
-                      <InstagramIcon size={17} />
+                      <InstagramIcon size={16} />
                       <span>Follow on Instagram</span>
                     </a>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             ))}
           </div>

@@ -7,6 +7,8 @@ export type Owner = {
   name: string;
   position: string;
   description: string;
+  phone?: string;
+  phoneHref?: string;
   instagram?: string;
 };
 
@@ -15,11 +17,15 @@ export const owners: Owner[] = [
     name: "Aditya Agarwal",
     position: "Founder & Owner",
     description: "Co-founder leading strategic growth and bringing world-class salon luxury, modern infrastructure, and customer excellence to Patna.",
+    phone: "+91 99340 00003",
+    phoneHref: "tel:+919934000003",
   },
   {
     name: "Dev Jyoti",
     position: "Founder & Owner",
     description: "Co-founder leading brand vision, salon aesthetics, premium client satisfaction, and innovative styling standards at Essencea.",
+    phone: "+91 99340 00003",
+    phoneHref: "tel:+919934000003",
     instagram: "https://www.instagram.com/devjyoti_vip",
   },
 ];

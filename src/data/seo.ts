@@ -41,7 +41,7 @@ export function getLocalBusinessSchema() {
     description:
       "Essencea Unisex Salon on Dak Bungalow Road, Patna provides premium hair styling, balayage, keratin smoothing, HD airbrush bridal makeup, custom nail art extensions, and revitalising skin facials.",
     url: SITE_URL,
-    telephone: "+91-9264431944",
+    telephone: ["+91-9264431944", "+91-9934000003"],
     email: site.email,
     priceRange: "₹₹",
     currenciesAccepted: "INR",

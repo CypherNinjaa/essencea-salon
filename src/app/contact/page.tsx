@@ -174,7 +174,7 @@ export default function ContactPage() {
                         alt=""
                         className="location-icon"
                       />
-                      <div>{site.phone}</div>
+                      <div>{site.phone} · {site.ownerPhone}</div>
                     </a>
                   </div>
                   <a
